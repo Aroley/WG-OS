@@ -122,8 +122,8 @@
 .phone #nav{gap:4px}
 .phone #nav button:not(.plus){flex:1 1 0;min-width:0;padding:7px 4px}
 
-.phone .addgo{width:34px;height:34px;border-width:2px}.phone .addgo svg{width:18px;height:18px}.phone .addbar{padding-left:16px}
+.phone .addrow{gap:8px}.phone .addrow .addgo{width:44px;height:44px;border-width:2.5px;box-shadow:0 3px 0 var(--ink)}.phone .addrow .addgo svg{width:22px;height:22px}.phone .addbar{padding-left:16px}
 /* phone add bar: field and + on the first line, Communal / My list (or Private / On shared list) below */
 .phone .addbar{flex-wrap:wrap;row-gap:8px;border-radius:24px;padding:6px 6px 8px 16px}
-.phone .addbar input{flex:1 1 calc(100% - 50px)}
+.phone .addbar input{flex:1 1 100%}
 .phone .addbar .chip{flex:none}
