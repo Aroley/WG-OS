@@ -97,9 +97,11 @@
 .cz-prev{flex:none;width:190px;height:270px;border:3px solid var(--ink);border-radius:26px;box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;overflow:hidden}
 .cz-prev svg{width:150px;height:248px}
 .cz-head{flex:1}.cz-head h3{margin:0 0 6px!important}.cz-head .hint{margin:0 0 12px}
-.cz-tools{flex-wrap:wrap;gap:10px}
+.cz-tools{flex-wrap:nowrap;gap:10px}.cz-tools .pill:disabled{opacity:.4;box-shadow:none;cursor:default}
+.bigname input{font:700 30px/1.2 Unbounded,sans-serif;padding:20px 22px;border-width:3px;border-radius:22px}
+#sheet.cz-on{max-height:92%}.touring #sheet.cz-on{max-height:calc(100% - 250px)}
 .cz-sec{margin:16px 0 0}.cz-sec h5{font:700 14px "DM Sans";margin:0 0 10px}
-.cz-opts{display:grid;grid-auto-flow:column;grid-auto-columns:84px;grid-template-rows:repeat(var(--rows,1),84px);gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 48px 10px 4px;margin:0 -4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);cursor:grab}
+.cz-opts{display:grid;grid-auto-flow:column;grid-auto-columns:84px;grid-template-rows:repeat(var(--rows,1),84px);gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 28px 10px 4px;margin:0 -28px 0 -4px;scrollbar-width:none;cursor:grab}
 .cz-opts::-webkit-scrollbar,.cz-sw::-webkit-scrollbar{display:none}
 .cz-opts button{width:84px;height:84px;padding:8px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;display:grid;place-items:center;flex:none}
 .cz-opts button svg{width:100%;height:100%}
@@ -107,7 +109,7 @@
 .cz-none{font:700 13px "DM Sans";color:var(--muted)}
 .cz-sec h5 .req{font-weight:500}
 .cz-opts button.on{background:var(--lime);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
-.cz-sw{display:grid;grid-auto-flow:column;grid-auto-columns:42px;gap:12px;align-items:center;overflow-x:auto;padding:8px 48px 8px 8px;margin:-4px -4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+.cz-sw{display:grid;grid-auto-flow:column;grid-auto-columns:42px;gap:12px;align-items:center;overflow-x:auto;padding:8px 28px 8px 8px;margin:-4px -28px -4px -4px;scrollbar-width:none}
 .cz-sw button{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);padding:0;flex:none}
 .cz-sw button.on{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--ink)}
 .cz-foot{position:sticky;bottom:0;z-index:3;margin:22px -28px 0;padding:14px 28px 24px;background:var(--cream);border-top:2.5px dashed var(--line)}
@@ -154,7 +156,7 @@
   <div id="toast"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
   <div id="phone" aria-live="polite"></div>
 </div></div>
-<p id="helpbar">Prototype · WG/Me switch top-left · drag a flatmate onto a task, grocery or event to assign · wiggle one wildly to poke them · swipe a task either way = done · delete inside the task.</p>
+<p id="helpbar">Prototype · WG/Me switch top-left · drag a Mee onto a task, grocery or event to assign · wiggle a Mee wildly to poke · tap a Mee for its menu · swipe a task either way = done · delete inside the task.</p>
 <script>/*WGV*/</script>
 <script>/*CHARS*/</script>
 <script>/*LOOKS*/</script>
@@ -345,8 +347,8 @@ function vShop(){
   if(!act().includes(personTab))personTab=act()[0];
   return `${shopper?`<div class="live">${av(shopper,36)}${esc(shopper)} is getting ${S.shop.filter(s=>s.buyer===shopper&&!s.bought).length} things — add stuff now!<span class="sp"></span><span class="sticker st-urgent" style="transform:none">Live</span></div>`:''}
   <form class="addbar" data-act="s-add" data-drop="addbar:x">${sic('plus',22,'#6B6B6B')}<input id="newItem" placeholder="Add an item…" aria-label="New item" autocomplete="off"><button type="button" class="chip ${shopScope==='communal'?'on':''}" data-act="s-scope" data-v="communal">Communal</button><button type="button" class="chip ${shopScope!=='communal'?'on':''}" data-act="s-scope" data-v="me">${PH?'My list':'Personal'}</button>${PH?'':`<button type="button" class="whobtn ${addWho?'set':''}" data-act="aw-pick" aria-haspopup="menu" aria-label="Who is adding: ${addWho?esc(addWho):'not picked'}">${addWho?av(addWho,30):`<span class="whoq">${sic('user',18)}</span>`}<span>${addWho?esc(addWho):'Who?'}</span><span class="caret" aria-hidden="true">▾</span></button>`}</form>
-  ${PH?'':`<p class="hint addtip">${addWho?`Adding as <b>${esc(addWho)}</b>${shopScope==='communal'?'':' to their own list'}.`:'Tap <b>Who?</b> or drag a flatmate onto the bar.'}</p>`}
-  ${sec('Communal',com.length,'var(--lilac)','<span class="hint">Drag a flatmate onto an item to send them</span>')}
+  ${PH?'':`<p class="hint addtip">${addWho?`Adding as <b>${esc(addWho)}</b>${shopScope==='communal'?'':' to their own list'}.`:'Tap <b>Who?</b> or drag a Mee onto the bar.'}</p>`}
+  ${sec('Communal',com.length,'var(--lilac)','<span class="hint">Drag a Mee onto an item to send them</span>')}
   <div class="stack">${com.map(shopRow).join('')||'<div class="empty">Fridge is full. Nothing to buy.</div>'}</div>
   ${sec('Individual',S.shop.filter(s=>s.scope!=='communal'&&!s.bought&&!s.private).length,'var(--sky)','<span class="hint">Others can pick it up for you</span>')}
   <div class="row" style="flex-wrap:wrap">${act().map(p=>`<button class="chip ${personTab===p?'on':''}" style="padding:4px 14px 4px 4px" data-act="s-person" data-v="${esc(p)}">${av(p,30)}${esc(p)} · ${S.shop.filter(s=>s.scope===p&&!s.bought&&!s.private).length}</button>`).join('')}</div>
@@ -358,7 +360,7 @@ let calDay=dow;
 const CALV=[['day','Day','List of one day'],['three','3 days','Time grid, roomy'],['week','Week','Whole week, compact']];
 let calView='day';try{calView=localStorage.getItem('wgos-calview')||'day'}catch(e){}if(!CALV.some(v=>v[0]===calView))calView='day';
 const calBar=()=>`<div class="row calbar"><button class="pill" data-act="calview" aria-haspopup="menu" aria-label="Calendar view: ${CALV.find(v=>v[0]===calView)[1]}">${sic('calendar',18)}${CALV.find(v=>v[0]===calView)[1]}<span class="caret" aria-hidden="true">▾</span></button><span class="sp"></span>${isMe()?`<button class="chip ${calAll?'':'on'}" data-act="cal-all" data-v="0">Only mine</button><button class="chip ${calAll?'on':''}" data-act="cal-all" data-v="1">Mine + WG</button>`:`<button class="pill lime" data-act="slot" data-d="${calDay}" data-h="19">${sic('plus')}Add</button>`}</div>`;
-const awayRows=()=>act().filter(p=>S.people[p].away&&(!isMe()||p===me)).map(p=>`<div class="live" style="background:var(--lime)">${av(p,22)}${sic('plane',16)}${esc(p)} away${S.people[p].until?' · back '+S.people[p].until:''}</div>`).join('');
+const awayRows=()=>act().filter(p=>S.people[p].away&&(!isMe()||p===me)).map(p=>`<button class="live awaybar" data-act="away-open" data-p="${esc(p)}" style="background:var(--lime);width:100%;text-align:left">${av(p,22)}${sic('plane',16)}${esc(p)} away${S.people[p].until?' · back '+S.people[p].until:''}<span class="sp"></span>${sic('more',16)}</button>`).join('');
 /* 'hide' | 'busy' | 'faded' | 'show' for the current viewer */
 const evShow=e=>{const mine=e.ppl.includes(me)||e.owner===me;if(e.private&&!(isMe()&&e.owner===me))return isMe()?'hide':'busy';if(isMe()&&!mine&&!calAll)return 'hide';return isMe()&&!mine?'faded':'show'};
 function vCalPhoneGrid(){
@@ -393,12 +395,12 @@ function vCal(){
   const W=762,pad=14,gut=44,cw=(W-6-pad*2-gut-6*6)/7,hh=46,h0=8,h1=22,head=52,allday=34,gy=pad+head+allday,H=gy+(h1-h0)*hh+pad;
   const cx=d=>pad+gut+d*(cw+6); const nh=nowH();
   const aw=act().filter(p=>S.people[p].away&&(!isMe()||p===me));
-  let h=`<div class="row"><b class="hfont" style="font-size:17px">${DAYS[0].getDate()} – ${DAYS[6].toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</b><span class="sp"></span>${isMe()?`<button class="chip ${calAll?'':'on'}" data-act="cal-all" data-v="0">Only mine</button><button class="chip ${calAll?'on':''}" data-act="cal-all" data-v="1">Mine + WG</button>`:'<span class="hint">Tap a slot to add · drag a flatmate onto an event to add them</span>'}</div>
+  let h=`<div class="row"><b class="hfont" style="font-size:17px">${DAYS[0].getDate()} – ${DAYS[6].toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</b><span class="sp"></span>${isMe()?`<button class="chip ${calAll?'':'on'}" data-act="cal-all" data-v="0">Only mine</button><button class="chip ${calAll?'on':''}" data-act="cal-all" data-v="1">Mine + WG</button>`:'<span class="hint">Tap a slot to add · drag a Mee onto an event to add them</span>'}</div>
   <div class="grid" style="height:${H}px"><div style="position:absolute;left:${cx(dow)}px;top:${pad+head-6}px;width:${cw}px;height:${H-pad-head}px;background:var(--yellow-s);border-radius:12px"></div>`;
   DAYS.forEach((d,i)=>h+=`<div style="position:absolute;left:${cx(i)}px;top:${pad}px;width:${cw}px;text-align:center;padding:6px 0;border-radius:99px;font:700 14px 'DM Sans';${i===dow?'background:#111;color:var(--lime)':''}">${DN[i]} ${d.getDate()}</div>`);
   for(let x=h0;x<h1;x++){h+=`<div style="position:absolute;left:${pad+gut}px;right:${pad}px;top:${gy+(x-h0)*hh}px;height:1px;background:var(--line)"></div><div style="position:absolute;left:${pad+4}px;top:${gy+(x-h0)*hh-8}px;font:700 12px 'DM Sans';color:#6B6B6B">${String(x).padStart(2,'0')}</div>`;
     for(let d=0;d<7;d++) h+=`<button aria-label="Add on ${DN[d]} at ${x}:00" data-act="slot" data-d="${d}" data-h="${x}" style="position:absolute;left:${cx(d)}px;top:${gy+(x-h0)*hh}px;width:${cw}px;height:${hh}px;border:0;background:transparent;padding:0"></button>`;}
-  aw.forEach((p,i)=>h+=`<div class="row" style="position:absolute;left:${cx(dow)}px;top:${pad+head-2+i*30}px;width:${cx(6)+cw-cx(dow)}px;height:28px;background:var(--lime);border:2px solid #111;border-radius:99px;padding:0 10px 0 4px;gap:6px;font:700 12px 'DM Sans'">${av(p,20)}${sic('plane',16)}${esc(p)} away${S.people[p].until?' · back '+S.people[p].until:''}</div>`);
+  aw.forEach((p,i)=>h+=`<button class="row awaybar" data-act="away-open" data-p="${esc(p)}" aria-label="${esc(p)} is away, open entry" style="position:absolute;left:${cx(dow)}px;top:${pad+head-2+i*30}px;width:${cx(6)+cw-cx(dow)}px;height:28px;background:var(--lime);border:2px solid #111;border-radius:99px;padding:0 10px 0 4px;gap:6px;font:700 12px 'DM Sans';z-index:3">${av(p,20)}${sic('plane',16)}${esc(p)} away${S.people[p].until?' · back '+S.people[p].until:''}<span class="sp"></span>${sic('more',16)}</button>`);
   /* entries never sit on top of each other: if one grows past its slot or times clash, later ones move down (see fitCal) */
   S.events.slice().sort((a,b)=>a.s-b.s).forEach(e=>{const top=gy+(e.s-h0)*hh+2,ht=Math.max(30,(e.e-e.s)*hh-4),pos=`left:${cx(e.day)}px;top:${top}px;width:${cw}px;min-height:${ht}px;z-index:2" data-col="${e.day}`;
     const mine=e.ppl.includes(me)||e.owner===me;
@@ -412,8 +414,8 @@ function vCal(){
 function vChat(){return `<div class="empty" style="margin-top:20px">Chat isn’t part of this prototype yet. The designed chat lives in Figma (Design page → “Chat”).</div>`}
 const tog=(on,attrs)=>`<button class="tog ${on?'on':''}" role="switch" aria-checked="${!!on}" ${attrs}></button>`;
 const personCard=p=>{const c=S.people[p];return `<div class="card" style="background:#fff;padding:14px 20px"><div class="row" style="gap:10px">${av(p,44)}<b class="hfont" style="font-size:18px">${esc(p)}</b></div>
- <div class="srow2"><div class="tt"><b>My character</b><small>Hair, outfit, colours and background</small></div><button class="pill lime" data-act="cz-open" data-p="${esc(p)}">${ic('edit')}Customize</button></div>
- ${[['away','I’m away','Pauses chores · shows a tag on my character'],['remind','Phone reminders & pokes','Get notified 30 min before a task is due']].map(([k,l,m])=>`<div class="srow2"><div class="tt"><b>${l}</b><small>${m}</small></div>${tog(c[k],`aria-label="${l}" data-act="tog" data-p="${esc(p)}" data-k="${k}"`)}</div>`).join('')}
+ <div class="srow2"><div class="tt"><b>My Mee</b><small>Hair, outfit, extras and colours</small></div><button class="pill lime" data-act="cz-open" data-p="${esc(p)}">${ic('edit')}Customize</button></div>
+ ${[['away','I’m away','Pauses chores · shows a tag on my Mee'],['remind','Phone reminders & pokes','Get notified 30 min before a task is due']].map(([k,l,m])=>`<div class="srow2"><div class="tt"><b>${l}</b><small>${m}</small></div>${tog(c[k],`aria-label="${l}" data-act="tog" data-p="${esc(p)}" data-k="${k}"`)}</div>`).join('')}
  <div class="srow2"><div class="tt"><b>Moving out?</b><small>Open tasks get handed over to the others</small></div><button class="pill coral" data-act="leave" data-p="${esc(p)}">${ic('back')}Leave WG</button></div></div>`};
 function vSettings(){
   if(isMe()) return `${personCard(me)}<div class="row"><button class="pill big" data-act="mode-wg">${ic('users')}WG view</button><span class="sp"></span>${PH?`<button class="pill" data-act="swap-owner">${ic('user')}Demo: other phone owner</button>`:''}</div>`;
@@ -423,7 +425,7 @@ function vSettings(){
   ${gone.map(p=>`<div class="card" style="background:var(--cream);padding:10px 16px;box-shadow:none;border-style:dashed"><div class="srow2">${av(p,36)}<div class="tt"><b>${esc(p)} moved out</b><small>Invite them back any time</small></div><button class="pill" data-act="rejoin" data-p="${esc(p)}">${ic('plus')}Invite back</button></div></div>`).join('')}
   <div class="card" style="background:#fff;padding:14px 20px"><b class="hfont" style="font-size:17px">Prototype</b>
    <div class="srow2"><div class="tt"><b>WG OS intro tour</b><small>Show a flatmate how WG OS works</small></div>${S.tut?`<button class="pill" data-act="tut-stop">${ic('close')}Stop tour</button>`:`<button class="pill" data-act="tut-pick">${ic('star')}Start tour</button>`}</div>
-   <div class="srow2"><div class="tt"><b>Characters</b><small>Drawn with Humation (MIT licence, © 2026 Humation contributors)</small></div></div>
+   <div class="srow2"><div class="tt"><b>Mees</b><small>Drawn with Humation (MIT licence, © 2026 Humation contributors)</small></div></div>
    <div class="srow2"><div class="tt"><b>Reset to start</b><small>Back to the original tasks, list, calendar and flatmates</small></div><button class="pill coral" data-act="reset">${ic('undo')}Reset</button></div></div>`;
 }
 /* ---------- character customiser ---------- */
@@ -442,15 +444,16 @@ const CZ_OPTS={head:HPO.head,item:(()=>{const l=HPO.item.filter(id=>!isCat(id));
 const CZ_COLS=[['skin','Skin'],['hair','Hair colour'],['top','Top colour'],['pants','Bottoms colour'],['bg','Background']];
 let cz=null;
 const czFig=f=>{const L=lookOf(f);return `<svg viewBox="-10 -10 100 204" aria-hidden="true">${L.bottom}${L.body}${L.head}</svg>`};
-function czOpen(p,next){closeAll();cz={p,f:fitOf(p),next};setTimeout(()=>{openSheet(`<div class="cz" style="${fitStyle(cz.f)}">
-  <div class="cz-top"><div class="cz-prev" style="background:${cz.f.bg}">${czFig(cz.f)}</div><div class="cz-head"><h3>${next?`Make ${esc(p)} yours`:`${esc(p)}’s character`}</h3><p class="hint">${next?'Pick hair, outfit and colours. You can change it any time in Settings.':'Everyone sees your new look in the room, on tasks and in the calendar.'}</p>
-   <div class="row cz-tools"><button type="button" class="pill" data-act="cz-rand">Surprise me</button><button type="button" class="pill" data-act="cz-base">${ic('undo')}Original look</button></div></div></div>
-  ${CZ_PARTS.map(([k,l,vb])=>`<section class="cz-sec"><h5>${l} <i class="req">${CZ_OPTS[k].length} options${CZ_OPTS[k].length>8?' · scroll →':''}</i></h5><div class="cz-opts" data-hscroll style="--rows:${CZ_OPTS[k].length>16?2:1}" role="radiogroup" aria-label="${l}">${CZ_OPTS[k].map(id=>{const cat=id==='cat',sid=cat?CATS[0][0]:id;return `<button type="button" role="radio" data-act="cz-part" data-k="${k}" data-v="${id}" aria-label="${l}: ${cat?'cat':czNice(HP[sid].n)}" title="${cat?'Cat':czNice(HP[sid].n)}">${HP[sid].n==='none'?'<span class="cz-none">None</span>':`<svg viewBox="${vb}">${HP[sid].g}</svg>`}</button>`}).join('')}</div>${k==='item'?`<div class="cz-catrow" id="czCat"><h5>Cat colour</h5><div class="cz-sw" data-hscroll role="radiogroup" aria-label="Cat colour">${CATS.map(([id,l,c])=>`<button type="button" role="radio" data-act="cz-cat" data-v="${id}" style="background:${c}" aria-label="${l} cat" title="${l}"></button>`).join('')}</div></div>`:''}</section>`).join('')}
+function czOpen(p,next){closeAll();cz={p,f:fitOf(p),next,hist:[]};setTimeout(()=>{openSheet(`<div class="cz" style="${fitStyle(cz.f)}">
+  <div class="cz-top"><div class="cz-prev" style="background:${cz.f.bg}">${czFig(cz.f)}</div><div class="cz-head"><h3>${next?`Create ${esc(p)}’s Mee`:`${esc(p)}’s Mee`}</h3><p class="hint">${next?'Pick hair, outfit, extras and colours. You can change it any time in Settings.':'Everyone sees the new look in the room, on tasks and in the calendar.'}</p>
+   <div class="row cz-tools"><button type="button" class="pill" data-act="cz-rand">Surprise me</button><button type="button" class="pill" data-act="cz-undo" disabled>${ic('undo')}Undo</button></div></div></div>
+  ${CZ_PARTS.map(([k,l,vb])=>`<section class="cz-sec"><h5>${l} <i class="req">${CZ_OPTS[k].length} options</i></h5><div class="cz-opts" data-hscroll style="--rows:${CZ_OPTS[k].length>16?2:1}" role="radiogroup" aria-label="${l}">${CZ_OPTS[k].map(id=>{const cat=id==='cat',sid=cat?CATS[0][0]:id;return `<button type="button" role="radio" data-act="cz-part" data-k="${k}" data-v="${id}" aria-label="${l}: ${cat?'cat':czNice(HP[sid].n)}" title="${cat?'Cat':czNice(HP[sid].n)}">${HP[sid].n==='none'?'<span class="cz-none">None</span>':`<svg viewBox="${vb}">${HP[sid].g}</svg>`}</button>`}).join('')}</div>${k==='item'?`<div class="cz-catrow" id="czCat"><h5>Cat colour</h5><div class="cz-sw" data-hscroll role="radiogroup" aria-label="Cat colour">${CATS.map(([id,l,c])=>`<button type="button" role="radio" data-act="cz-cat" data-v="${id}" style="background:${c}" aria-label="${l} cat" title="${l}"></button>`).join('')}</div></div>`:''}</section>`).join('')}
   ${CZ_COLS.map(([k,l])=>`<section class="cz-sec"><h5>${l}</h5><div class="cz-sw" data-hscroll role="radiogroup" aria-label="${l}">${SW[k].map(c=>`<button type="button" role="radio" data-act="cz-col" data-k="${k}" data-v="${c}" style="background:${c}" aria-label="${l} ${c}"></button>`).join('')}</div></section>`).join('')}
   <div class="row cz-foot"><span class="cz-more" aria-hidden="true">More options below ↓</span><button type="button" class="pill big" data-act="close">${next?'Skip':'Cancel'}</button><span class="sp"></span><button type="button" class="pill big lime" data-act="cz-save">${ic('check')}Save look</button></div></div>`);czSync();czCrop();const sh=$('#sheet');sh.classList.add('cz-on');const f=()=>sh.classList.toggle('at-end',sh.scrollTop+sh.clientHeight>=sh.scrollHeight-6);sh.onscroll=f;f()},60)}
 /* small items and glasses get a thumbnail cropped to the drawing itself */
 function czCrop(){document.querySelectorAll('#sheet [data-k=item] svg,#sheet [data-k=glasses] svg').forEach(v=>{try{const b=v.firstElementChild.getBBox();if(!b.width)return;const sz=Math.max(b.width,b.height)*1.25,cx=b.x+b.width/2,cy=b.y+b.height/2;v.setAttribute('viewBox',`${cx-sz/2} ${cy-sz/2} ${sz} ${sz}`)}catch(_){}})}
 function czSync(){const w=$('#sheet .cz');if(!w||!cz)return;const f=cz.f;w.setAttribute('style',fitStyle(f));const pv=w.querySelector('.cz-prev');pv.style.background=f.bg;pv.innerHTML=czFig(f);
+  const ub=w.querySelector('[data-act=cz-undo]');if(ub)ub.disabled=!cz.hist.length;
   w.querySelectorAll('[data-act=cz-part],[data-act=cz-col]').forEach(b=>{const on=b.dataset.v==='cat'?isCat(f.item):f[b.dataset.k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   const cr=w.querySelector('#czCat');if(cr){cr.hidden=!isCat(f.item);cr.querySelectorAll('button').forEach(b=>{const on=f.item===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
   const ct=w.querySelector('[data-v=cat] svg');if(ct&&isCat(f.item)&&ct.dataset.id!==f.item){ct.innerHTML=HP[f.item].g;ct.dataset.id=f.item;czCrop()}}
@@ -483,8 +486,8 @@ function setDone(id,v){const t=T(id);if(!t)return;t.done=v;if(v)t.doneBy=t.who;s
 function removeTask(id){if(S.tut&&id===S.tut.onboard){toast('Keep “Do the onboarding” until the tour is done');return}const i=S.tasks.findIndex(t=>t.id===id);if(i<0)return;const [t]=S.tasks.splice(i,1);save();toast(`“${t.title}” deleted`,()=>S.tasks.splice(i,0,t))}
 function animateOut(id,fn){const r=document.querySelector(`.trow[data-id="${id}"]`);if(r){r.style.height=r.offsetHeight+'px';r.offsetHeight;r.classList.add('gone');setTimeout(()=>{fn();render(true)},230)}else{fn();render(true)}}
 /* ---------- sheet ---------- */
-function openSheet(html){$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#sheet').querySelector('input,button')?.focus(),300)}
-function closeAll(){$('#sheet').classList.remove('cz-on','at-end');$('#sheet').onscroll=null;if(cz&&cz.next){const n=cz.next;cz=null;setTimeout(n,300)}cz=null;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');closeRadial();$('#menu').style.display='none'}
+function openSheet(html){dev.classList.add('sheeton');$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#sheet').querySelector('input,button')?.focus(),300)}
+function closeAll(){dev.classList.remove('sheeton');$('#sheet').classList.remove('cz-on','at-end');$('#sheet').onscroll=null;if(cz&&cz.next){const n=cz.next;cz=null;setTimeout(n,300)}cz=null;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');closeRadial();$('#menu').style.display='none'}
 $('#scrim').addEventListener('click',closeAll);
 addEventListener('keydown',e=>{lastAct=Date.now();if(e.key==='Escape')closeAll()});
 const segP=(name,sel,extra=[],excl)=>`<div class="seg" data-seg="${name}">${[...extra,...act().filter(p=>p!==excl)].map(p=>`<button type="button" class="${p===sel?'on':''}" data-v="${esc(p)}">${S.people[p]?av(p,28):''}${p==='communal'?'Communal':esc(p)}</button>`).join('')}</div>`;
@@ -517,22 +520,22 @@ function eventForm(ev={},who){const pv=ev.id?!!ev.private:isMe();openSheet(`<h3>
  <div class="row" style="gap:12px"><label class="f" style="flex:1"><span>From</span><input name="s" type="time" value="${fmtT(ev.s??19)}"></label><label class="f" style="flex:1"><span>To</span><input name="e" type="time" value="${fmtT(ev.e??20)}"></label></div>
  ${isMe()?'':`<div class="f" id="whoRow"><span>Who’s in</span><div class="seg" data-multi="ppl">${act().map(p=>`<button type="button" class="${(ev.ppl||(who?[who]:[])).includes(p)?'on':''}" data-v="${esc(p)}">${av(p,28)}${esc(p)}</button>`).join('')}</div></div>`}
  <div class="row"><button type="button" class="pill big" data-act="close">Cancel</button>${ev.id?`<button type="button" class="pill big coral" data-act="ev-del" data-id="${ev.id}">${ic('trash')}Delete</button>`:''}<span class="sp"></span><button class="pill big lime">${ic('check')}Save</button></div></form>`)}
-function memberForm(){const used=people().filter(p=>!S.people[p].left).map(p=>S.people[p].look);const free=ALL_LOOKS.filter(l=>!used.includes(l));
-  openSheet(`<h3>New flatmate</h3><form data-act="member-save"><label class="f"><span>Name</span><input name="name" required maxlength="14" placeholder="e.g. Noa" autocomplete="off"></label>
-  <div class="f"><span>Pick a starting character <i class="req">you can style it next</i></span><div class="looks" data-seg="look">${free.map((l,i)=>`<button type="button" class="${i?'':'on'}" data-v="${l}">${avLook(l,72)}</button>`).join('')}</div></div>
-  <div class="row"><button type="button" class="pill big" data-act="close">Cancel</button><span class="sp"></span><button class="pill big lime">${ic('plus')}Move in</button></div></form>`)}
+function memberForm(){
+  openSheet(`<h3>New flatmate</h3><form data-act="member-save"><label class="f bigname"><span>What’s their name?</span><input name="name" required maxlength="14" placeholder="Name" autocomplete="off" enterkeyhint="next"></label>
+  <p class="hint" style="margin:-4px 0 18px">Next you’ll create their Mee: the little person that lives in the room.</p>
+  <div class="row"><button type="button" class="pill big" data-act="close">Cancel</button><span class="sp"></span><button class="pill big lime">Create their Mee ${ic('back').replace('<svg','<svg style="transform:scaleX(-1)"')}</button></div></form>`)}
 const hm=v=>{const[a,b]=v.split(':').map(Number);return a+(b||0)/60};
 /* ---------- tutorial ---------- */
 /* WG OS intro tour: works only with entries it creates itself (the onboarding task, one calendar entry, one shopping item) */
 const TO=()=>S.tut;
 const STEPS=[
  (p)=>[`Welcome to WG OS, ${p}!`,`WG OS is how ${esc(WGN())} share chores, shopping and plans. We added the task “Do the onboarding” for you. Work through these steps and tick it off at the end.`,[['tut-next','Let’s start','lime']]],
- (p)=>[`Meet your character`,`Every flatmate lives up in the room. That’s you (bouncing). Tap yourself to open your quick menu.`,[]],
+ (p)=>[`Meet your Mee`,`Every flatmate has a Mee living up in the room. Yours is the one with the arrow. Tap your Mee to open your quick menu.`,[]],
  (p)=>[`Book the washing machine`,`In your menu pick “Calendar entry” (or tap a free slot in the Calendar), choose Laundry and save.`,[['tut-go','Open Calendar','','calendar']]],
  (p,t)=>[`…and cancel it again`,`Plans change. Tap your entry “${t.ev}” in the Calendar and delete it.`,[['tut-go','Open Calendar','','calendar']]],
- (p)=>[`Hand a task to someone`,`Drag another flatmate onto “Do the onboarding” (or tap ⋯ → Reassign). That’s how chores get shared.`,[['tut-go','Open Tasks','','tasks']]],
- (p)=>[`Take it back`,`Now drag yourself onto “Do the onboarding”. It’s yours again.`,[['tut-go','Open Tasks','','tasks']]],
- (p)=>[`Say hi with a poke`,`Grab another flatmate, wiggle them wildly and let go. Send a short hello or a reminder.`,[['tut-go','Show me the room','','today']]],
+ (p)=>[`Hand a task to someone`,`Drag another flatmate’s Mee onto “Do the onboarding” (or tap ⋯ → Reassign). That’s how chores get shared.`,[['tut-go','Open Tasks','','tasks']]],
+ (p)=>[`Take it back`,`Now drag your own Mee onto “Do the onboarding”. It’s yours again.`,[['tut-go','Open Tasks','','tasks']]],
+ (p)=>[`Say hi with a poke`,`Grab another flatmate’s Mee, wiggle it wildly and let go. Send a short hello or a reminder.`,[['tut-go','Show me the room','','today']]],
  (p)=>[`Add something to buy`,`Type an item into “Add an item…” on the Shopping list, press enter and pick yourself.`,[['tut-go','Open Shopping','','shopping']]],
  (p,t)=>[`…and delete it again`,`Tap the bin next to “${t.item}”.`,[['tut-go','Open Shopping','','shopping']]],
  (p)=>[`Finish the onboarding`,`Swipe “Do the onboarding” left or right to mark it done.`,[['tut-go','Open Tasks','','tasks']]],
@@ -651,7 +654,7 @@ dev.addEventListener('click',e=>{
   else if(a==='tut-go')go(el.dataset.v);
   else if(a==='tut-end'){if(S.tut&&S.people[S.tut.p])delete S.people[S.tut.p].newbie;S.tut=null;save();drawCoach();toast(`Welcome to ${WGN()}!`)}
   else if(a==='tut-stop'){const t=S.tut;S.tut=null;if(t){const o=T(t.onboard);if(o&&!o.done)S.tasks=S.tasks.filter(x=>x.id!==t.onboard)}save();render(true);toast('Tour stopped')}
-  else if(a==='leave'){const p=el.dataset.p,n=S.tasks.filter(t=>t.who===p&&!t.done&&!t.private).length;closeAll();setTimeout(()=>openSheet(`<div class="row" style="gap:14px;margin-bottom:12px">${av(p,56)}<h3 style="margin:0">${esc(p)}, leave The Cave Dwellers?</h3></div><p style="font:500 16px/1.45 'DM Sans';margin:0 0 18px">${n?`Your ${n} open WG task${n>1?'s go':' goes'} to whoever has the least on their plate. `:''}Your character leaves the room and you drop off shopping claims and events. You can be invited back.</p><div class="row"><button class="pill big" data-act="close">Stay</button><span class="sp"></span><button class="pill big coral" data-act="leave-yes" data-p="${esc(p)}">${ic('back')}Leave WG</button></div>`),60)}
+  else if(a==='leave'){const p=el.dataset.p,n=S.tasks.filter(t=>t.who===p&&!t.done&&!t.private).length;closeAll();setTimeout(()=>openSheet(`<div class="row" style="gap:14px;margin-bottom:12px">${av(p,56)}<h3 style="margin:0">${esc(p)}, leave The Cave Dwellers?</h3></div><p style="font:500 16px/1.45 'DM Sans';margin:0 0 18px">${n?`Your ${n} open WG task${n>1?'s go':' goes'} to whoever has the least on their plate. `:''}Your Mee leaves the room and you drop off shopping claims and events. You can be invited back.</p><div class="row"><button class="pill big" data-act="close">Stay</button><span class="sp"></span><button class="pill big coral" data-act="leave-yes" data-p="${esc(p)}">${ic('back')}Leave WG</button></div>`),60)}
   else if(a==='leave-yes'){const p=el.dataset.p,snap=JSON.stringify(S);S.people[p].left=true;const others=act();const load=q=>S.tasks.filter(t=>t.who===q&&!t.done).length;let moved=0;
     S.tasks=S.tasks.filter(t=>!(t.private&&t.who===p));S.tasks.filter(t=>t.who===p&&!t.done).forEach(t=>{t.who=others.slice().sort((x,y)=>load(x)-load(y))[0];moved++});
     S.shop.forEach(x=>{if(x.buyer===p&&!x.bought)x.buyer=null});S.events=S.events.filter(e=>!(e.private&&e.owner===p));S.events.forEach(e=>e.ppl=e.ppl.filter(q=>q!==p));if(personTab===p)personTab=others[0];
@@ -670,11 +673,15 @@ dev.addEventListener('click',e=>{
   else if(a==='qa-by'){if(!qaItem)return;const q=qaItem;qaItem=null;$('#menu').style.display='none';addWho=el.dataset.p;addShop({id:uid(),item:q.v,amt:'',scope:q.scope||el.dataset.p,by:el.dataset.p,buyer:null,bought:false})}
   else if(a==='qa-cancel'){qaItem=null;$('#menu').style.display='none';$('#newItem')?.focus()}
   else if(a==='cz-open')czOpen(el.dataset.p);
+  else if(a==='away-open'){const p=el.dataset.p,u=S.people[p]?.until;openSheet(`<div class="row" style="gap:14px;margin-bottom:12px">${av(p,56)}<div><h3 style="margin:0">${esc(p)} is away</h3><small class="hint">${u?'Back '+esc(u):'No return day set'} · chores paused, Mee waits at the side of the room</small></div></div>
+    <div class="row"><button type="button" class="pill big" data-act="close">Close</button><span class="sp"></span><button type="button" class="pill big coral" data-act="away-del" data-p="${esc(p)}">${ic('trash')}Delete · ${esc(p)} is back</button></div>`)}
+  else if(a==='away-del'){const p=el.dataset.p,pp=S.people[p];if(!pp)return;const was={away:pp.away,until:pp.until};pp.away=false;delete pp.until;save();closeAll();render(true);toast(`Welcome back, ${p}!`,()=>{Object.assign(pp,was)})}
   else if(a==='wg-rename')openSheet(`<h3>Rename the WG</h3><form data-act="wg-save"><label class="f"><span>WG name</span><input name="wg" required maxlength="28" value="${esc(WGN())}" autocomplete="off"></label><div class="row"><button type="button" class="pill big" data-act="close">Cancel</button><span class="sp"></span><button class="pill big lime">${ic('check')}Save name</button></div></form>`);
-  else if(a==='cz-part'||a==='cz-col'){if(!cz)return;const v=el.dataset.v;if(el.dataset.k==='item'&&isCat(cz.f.item))cz.cat=cz.f.item;cz.f[el.dataset.k]=v==='cat'?(isCat(cz.f.item)?cz.f.item:cz.cat||CATS[0][0]):v;czSync()}
+  else if(a==='cz-part'||a==='cz-col'||a==='cz-cat'||a==='cz-rand'){if(cz)cz.hist.push({...cz.f})}
+  if(a==='cz-part'||a==='cz-col'){if(!cz)return;const v=el.dataset.v;if(el.dataset.k==='item'&&isCat(cz.f.item))cz.cat=cz.f.item;cz.f[el.dataset.k]=v==='cat'?(isCat(cz.f.item)?cz.f.item:cz.cat||CATS[0][0]):v;czSync()}
   else if(a==='cz-cat'){if(!cz)return;cz.f.item=cz.cat=el.dataset.v;czSync()}
   else if(a==='cz-rand'){if(!cz)return;CZ_PARTS.forEach(([k])=>{const v=pick(CZ_OPTS[k]);cz.f[k]=v==='cat'?pick(CATS)[0]:v});CZ_COLS.forEach(([k])=>cz.f[k]=pick(SW[k]));czSync()}
-  else if(a==='cz-base'){if(!cz)return;const pp=S.people[cz.p];cz.f=baseFit(CH[pp.look]?pp.look:'Max');czSync()}
+  else if(a==='cz-undo'){if(!cz||!cz.hist.length)return;cz.f=cz.hist.pop();czSync()}
   else if(a==='cz-save'){if(!cz||!S.people[cz.p])return closeAll();S.people[cz.p].fit={...cz.f};save();const p=cz.p,nx=cz.next;cz=null;closeAll();buildChars();render(true);toast(`${p}’s new look is saved`);if(nx)setTimeout(nx,300)}
   else if(a==='r-poke'){closeAll();setTimeout(()=>pokeSheet(el.dataset.p),60)}
   else if(a==='pick-task'){assign('task',id,el.dataset.p);closeAll()}
@@ -692,9 +699,10 @@ dev.addEventListener('submit',e=>{e.preventDefault();const f=e.target,a=f.datase
   if(a==='ev-save'){const id=f.dataset.id;const pv=isPriv();const by=isMe()?me:needBy();if(!by)return;let s=hm(d.get('s')),en=hm(d.get('e'));if(en<=s)en=s+1;const data={title:d.get('title').trim(),by,type:segVal('type'),day:+segVal('day'),s,e:en,private:pv,owner:pv?me:undefined,ppl:pv?[me]:isMe()?[...new Set([...(S.events.find(x=>x.id===id)?.ppl||[]),me])]:[...f.querySelectorAll('[data-multi] .on')].map(b=>b.dataset.v)};
     if(id)Object.assign(S.events.find(x=>x.id===id),data);else{const nid=uid();S.events.push({id:nid,...data});emit('ev-new',{id:nid,ppl:data.ppl,title:data.title})}save();closeAll();toast(id?'Entry updated':`${data.title} added to ${DN[data.day]}`);render(true)}
   if(a==='wg-save'){const n=d.get('wg').trim().slice(0,28);if(!n)return;S.wg=n;save();closeAll();render(true);toast(`The WG is now called ${n}`)}
-  if(a==='member-save'){const name=d.get('name').replace(/[^\p{L}\p{N} '\-]/gu,'').trim().slice(0,14);const look=f.querySelector('[data-seg=look] .on')?.dataset.v;
-    if(!name||!look)return; if(S.people[name]&&!S.people[name].left){toast(`${name} already lives here`);return}
-    if(!S.people[name])S.order.push(name);S.people[name]={look,away:false,remind:true,newbie:true};save();closeAll();buildChars();go('today');toast(`${name} moved in!`);czOpen(name,()=>startTut(name))}
+  if(a==='member-save'){const name=d.get('name').replace(/[^\p{L}\p{N} '\-]/gu,'').trim().slice(0,14);
+    const used=people().filter(p=>!S.people[p].left).map(p=>S.people[p].look),free=ALL_LOOKS.filter(l=>!used.includes(l)),look=pick(free.length?free:ALL_LOOKS);/* a random starting Mee, styled in the next step */
+    if(!name)return; if(S.people[name]&&!S.people[name].left){toast(`${name} already lives here`);return}
+    if(!S.people[name])S.order.push(name);S.people[name]={look,away:false,remind:true,newbie:true};save();closeAll();buildChars();go('today');toast(`${name} moved in! Now create their Mee`);czOpen(name,()=>startTut(name))}
   if(a==='poke-send'){if(!segVal('from')){const g=$('#sheet [data-seg="from"]');g.classList.remove('need');g.offsetWidth;g.classList.add('need');toast('Pick who is poking');return}const p=f.dataset.p,from=segVal('from'),msg=d.get('msg').trim();closeAll();S.pokes=(S.pokes||[]).slice(-19);S.pokes.push({id:uid(),to:p,from,msg,t:Date.now()});save();emit('poke',{to:p});toast(`${p}’s phone just buzzed`);if(PH&&owner===p)checkPokes();C[p]?.el.classList.add('shake');setTimeout(()=>C[p]?.el.classList.remove('shake'),800);}
 });
 function addChooser(){const ctx=view.name;if(ctx==='shopping')return shopForm();if(ctx==='calendar')return eventForm();if(ctx==='tasks'||ctx==='task')return taskForm();
@@ -725,21 +733,24 @@ function buildChars(){const ps=people();
 const roomH=()=>G.room(view.name);
 const sc=()=>G.scale(view.name);
 const visible=p=>!S.people[p].left&&(!isMe()||p===me);
-function placeChars(){people().forEach(p=>{const c=C[p];if(!c||c.mode==='drag'||c.mode==='return')return;c.el.style.display=visible(p)?'':'none';c.el.classList.toggle('away',!!S.people[p].away);c.el.style.transition='transform .45s,top .45s'})}
+function placeChars(){people().forEach(p=>{const c=C[p];if(!c||c.mode==='drag'||c.mode==='return')return;c.el.style.display=visible(p)?'':'none';c.el.classList.toggle('away',!!S.people[p].away);c.el.style.transition='transform .45s,top .45s';clearTimeout(c.tt);c.tt=setTimeout(()=>{if(c.mode==='walk')c.el.style.transition=''},470)})}
 function floorTop(){return G.floor(view.name)-200}
 const xPos=x=>G.xPos(x,view.name);
 let last=performance.now();
 /* a new spot to walk to: try a few, keep the one furthest from everyone else */
-function pickSpot(p,maxX){const others=people().filter(q=>q!==p&&C[q]&&visible(q)).map(q=>C[q].tx);let best=30,bd=-1;for(let i=0;i<8;i++){const x=30+Math.random()*(maxX-30);const d=others.length?Math.min(...others.map(o=>Math.abs(o-x))):999;if(d>bd){bd=d;best=x}}return best}
+function pickSpot(p,maxX,minX=30){const others=people().filter(q=>q!==p&&C[q]&&visible(q)).map(q=>C[q].tx);let best=minX,bd=-1;for(let i=0;i<8;i++){const x=minX+Math.random()*Math.max(10,maxX-minX);const d=others.length?Math.min(...others.map(o=>Math.abs(o-x))):999;if(d>bd){bd=d;best=x}}return best}
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const s=sc();
   const hold=S.tut&&[1,5].includes(S.tut.step)?S.tut.p:null;
   /* while the tour card covers the right of the room, everyone stays left of it so they can be grabbed */
   const maxX=Math.max(60,Math.min(530,tourOn()&&!PH?G.xInv(dev.querySelector('#coach').offsetLeft-92*s-12,view.name):530));
-  people().forEach(p=>{const c=C[p];if(!c)return;const away=S.people[p].away||p===hold||S.people[p].newbie;
+  const aways=people().filter(q=>S.people[q].away&&visible(q)),minX=aways.length?40+aways.length*38:30;
+  people().forEach(p=>{const c=C[p];if(!c)return;const isAway=S.people[p].away,away=isAway||p===hold||S.people[p].newbie;
    if(c.mode==='walk'){
-     if(away)c.tx=c.x;
+     if(isAway){c.tx=-10+aways.indexOf(p)*38;c.tdep=1;c.spd=30}/* off to the side, at the back */
+     else if(away)c.tx=c.x;
+     else if(c.x<minX&&c.tx<minX)c.tx=pickSpot(p,maxX,minX);
      if(c.x>maxX)c.tx=maxX;else if(c.tx>maxX)c.tx=maxX;
-     if(Math.abs(c.tx-c.x)<2){c.moving=false;c.pause-=dt;if(c.pause<=0&&!away){c.tx=pickSpot(p,maxX);c.spd=Math.random()<.15?26+Math.random()*8:9+Math.random()*13;c.tdep=Math.random();c.pause=.3+Math.random()*2.6}}
+     if(Math.abs(c.tx-c.x)<2){c.moving=false;c.pause-=dt;if(c.pause<=0&&!away){c.tx=pickSpot(p,maxX,minX);c.spd=Math.random()<.15?26+Math.random()*8:9+Math.random()*13;c.tdep=Math.random();c.pause=.3+Math.random()*2.6}}
      else{c.moving=true;const dir=Math.sign(c.tx-c.x);c.face=dir;c.x+=dir*Math.min(Math.abs(c.tx-c.x),c.spd*dt);c.phase+=dt*4.2*(c.spd/18)}
      c.dep+=(c.tdep-c.dep)*Math.min(1,dt*.8);
      const w=c.moving?Math.sin(c.phase):0, bob=c.moving?Math.abs(Math.cos(c.phase))*2:0;
@@ -756,7 +767,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const s=sc();
    }
    const tg=c.tag,show=S.people[p].away&&visible(p);tg.style.display=show?'block':'none';
    if(show){tg.textContent=`Away${S.people[p].until?' till '+S.people[p].until:''}`;const Lf=parseFloat(c.el.style.left)||0,Tp=parseFloat(c.el.style.top)||0,ss=c.mode==='drag'?1:s;
-     tg.style.left=(Lf+46)+'px';tg.style.top=(c.mode==='drag'?Tp-40:Tp+200*(1-ss)-30*ss)+'px';tg.style.transform=`translateX(-50%) rotate(-4deg) scale(${ss<1?.8:1})`}
+     tg.style.left=Math.max(Lf+46,tg.offsetWidth/2+8)+'px';/* keep the tag on screen when the Mee waits at the edge */tg.style.top=(c.mode==='drag'?Tp-40:Tp+200*(1-ss)-30*ss)+'px';tg.style.transform=`translateX(-50%) rotate(-4deg) scale(${ss<1?.8:1})`}
   });requestAnimationFrame(loop)}
 /* drag, tap, wiggle-to-poke */
 let hot=null;

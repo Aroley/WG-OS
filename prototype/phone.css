@@ -109,3 +109,12 @@
 .phone .pgrid .ev.hasppl{padding-bottom:19px}.phone .pgrid .ev.cmp.hasppl{padding-bottom:16px}
 .phone .pgrid .ev .ppl{right:4px;bottom:3px}.phone .pgrid .ev .ppl .av:first-child{margin-left:0}.phone .pgrid .ev .ppl .av{margin-left:-5px;border-width:1px}
 .phone .agenda>.ppl .av{width:22px!important;height:22px!important}
+
+/* while a sheet is open the room is hidden anyway: the tour card moves to the very top and the sheet gets the rest */
+.phone.touring.sheeton #coach{top:8px}
+.phone.touring.sheeton #sheet{max-height:calc(100% - var(--coachH,150px) - 30px)}
+.phone #sheet.cz-on{max-height:calc(100% - 16px)}
+.phone.touring.sheeton #sheet.cz-on{max-height:calc(100% - var(--coachH,150px) - 30px)}
+.phone .cz-opts{padding-right:16px;margin-right:-16px}.phone .cz-sw{padding-right:16px;margin-right:-16px}
+.phone .cz-tools .pill{padding:6px 10px}
+.phone .bigname input{font-size:24px;padding:16px 18px}
