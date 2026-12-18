@@ -32,10 +32,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .compact .sun{width:132px;height:132px;top:10px;right:20px;border-width:3px}.compact .sun b{font-size:36px}.compact .sun small{font-size:11px;margin-top:5px;max-width:108px}
 .spark{position:absolute;transition:top .45s}
 .atag{position:absolute;pointer-events:none;background:var(--sky);border:2.5px solid var(--ink);border-radius:999px;padding:5px 11px;font:700 13px "DM Sans";box-shadow:0 3px 0 var(--ink);white-space:nowrap;transform-origin:50% 100%;display:none;z-index:6}
-.wg-st{position:absolute;left:236px;top:258px;background:var(--lilac);border:5px solid var(--ink);border-radius:999px;padding:14px 28px;font:900 22px/1 Unbounded;text-transform:uppercase;box-shadow:0 6px 0 var(--ink);transform:rotate(3deg);z-index:3;transition:opacity .3s}
-.title-st{position:absolute;left:36px;top:128px;border:4px solid var(--ink);border-radius:999px;padding:14px 26px;font:900 26px/1 Unbounded;text-transform:uppercase;box-shadow:0 6px 0 var(--ink);transform:rotate(-2deg);z-index:3}
+.wg-st{position:absolute;left:236px;top:258px;background:var(--lilac);border:5px solid var(--ink);border-radius:999px;padding:14px 28px;font:900 22px/1 Unbounded;text-transform:uppercase;box-shadow:0 6px 0 var(--ink);transform:rotate(3deg);z-index:5;transition:opacity .3s}
+.title-st{position:absolute;left:36px;top:128px;border:4px solid var(--ink);border-radius:999px;padding:14px 26px;font:900 26px/1 Unbounded;text-transform:uppercase;box-shadow:0 6px 0 var(--ink);transform:rotate(-2deg);z-index:5}
 /* content */
-#content{position:absolute;left:0;right:0;bottom:0;top:270px;background:var(--cream);border-top:3px solid var(--ink);border-radius:36px 36px 0 0;overflow-y:auto;overflow-x:hidden;padding:96px 36px 150px;transition:top .45s cubic-bezier(.3,.7,.2,1);scrollbar-width:none}
+#content{position:absolute;left:0;right:0;bottom:0;top:270px;background:var(--cream);border-top:3px solid var(--ink);border-radius:36px 36px 0 0;overflow-y:auto;overflow-x:hidden;z-index:4;padding:96px 36px 150px;transition:top .45s cubic-bezier(.3,.7,.2,1);scrollbar-width:none}
 #content::-webkit-scrollbar{display:none}
 #content{display:flex;flex-direction:column;gap:18px}#content>*{flex-shrink:0}#content>.sec{margin-top:8px}
 .compact #content{top:160px;padding-top:70px}
@@ -104,7 +104,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #nav button.on{background:var(--dark);color:#fff}#nav button.on svg *{stroke:#fff}
 #fab{position:absolute;right:40px;bottom:50px;z-index:20}
 /* characters */
-#chars{position:absolute;inset:0;pointer-events:none;z-index:15}
+#chars{position:absolute;inset:0;pointer-events:none;z-index:2}
+#chars.lift{z-index:57}
+#props{position:absolute;left:0;top:0;width:834px;height:300px;pointer-events:none;transform-origin:0 0;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
 .ch{position:absolute;width:92px;height:200px;pointer-events:auto;cursor:grab;touch-action:none;transform-origin:50% 100%}
 .ch svg{width:100%;height:100%;overflow:visible}
 .ch .shadow{position:absolute;left:12px;bottom:-4px;width:68px;height:11px;border-radius:50%;background:rgba(17,17,17,.18)}
@@ -151,6 +153,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:1100px){#helpbar{display:none}}#helpbar{position:fixed;left:12px;bottom:12px;font:500 13px "DM Sans";color:light-dark(#5b544c,#b8afa4);max-width:320px}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 .grid::-webkit-scrollbar{display:none}
+#menu .tt{flex:1;text-align:left}#menu .tt b{display:block;font:700 15px "DM Sans"}#menu .tt small{display:block;font:500 12px "DM Sans";color:var(--muted)}
 
 
 [hidden]{display:none!important}
@@ -210,26 +213,49 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .shake{animation:shk .12s 6}
 @keyframes shk{25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
 .looks{display:flex;gap:12px;flex-wrap:wrap}
+/* tour highlight */
+.tut-hl{position:relative;z-index:6;animation:tuthl 1.1s ease-in-out infinite}
+@keyframes tuthl{0%,100%{box-shadow:0 0 0 4px var(--lime),0 0 0 7px var(--ink)}50%{box-shadow:0 0 0 8px var(--lime),0 0 0 11px var(--ink)}}
+#nav button.tut-hl{background:var(--lime)!important;color:var(--ink)!important;border-radius:22px}
+#ghost{position:absolute;width:92px;height:200px;z-index:50;pointer-events:none;transform-origin:0 0}#ghost svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px #fff)}
+/* shopping add bar */
+.whobtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:3px 12px 3px 3px;font:700 14px "DM Sans";flex:none;white-space:nowrap}
+.whobtn.set{background:var(--lime)}.whobtn .whoq{width:30px;height:30px;border-radius:50%;border:2px dashed var(--ink);display:grid;place-items:center}.whobtn .caret{font-size:11px}
+.addtip{margin:-8px 0 0 18px}.addtip b{color:var(--ink)}
+.addbar.drop-hot{background:var(--lime)}
+.srow.flash{animation:flash 1.6s ease-out}@keyframes flash{0%,40%{background:var(--lime)}}
+/* calendar heads bottom right */
+.ev.hasppl{padding-bottom:26px}
+.ev .ppl{position:absolute;right:4px;bottom:4px;display:flex;margin:0}.ev .ppl .av{margin-left:-6px;border:1.5px solid var(--ink)}.ev .ppl .av:first-child{margin-left:0}
+.ev .ppl .more{font:700 10px "DM Sans";align-self:center;margin-left:2px;font-style:normal}
+.agenda>.ppl{display:flex;align-self:flex-end;margin-left:auto;flex:none}.agenda>.ppl .av{margin-left:-8px;border:1.5px solid var(--ink)}.agenda>.ppl .av:first-child{margin-left:0}
+.agenda>.ppl .more{font:700 11px "DM Sans";font-style:normal;align-self:center;margin-left:3px}
+/* customizer: big preview, side-scrolling rows, more-below fade */
+#sheet.cz-on{padding-bottom:0}
 .f .req{font:600 11px "DM Sans";font-style:normal;color:var(--muted);margin-left:6px}
 .seg.need button{border-color:#D9472A;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .cz-top{position:sticky;top:-26px;z-index:2;background:var(--cream);display:flex;gap:18px;align-items:center;margin:-26px -4px 6px;padding:22px 4px 14px;border-bottom:2.5px dashed var(--line)}
-.cz-prev{flex:none;width:120px;height:170px;border:3px solid var(--ink);border-radius:26px;box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;overflow:hidden}
-.cz-prev svg{width:92px;height:150px}
+.cz-prev{flex:none;width:190px;height:270px;border:3px solid var(--ink);border-radius:26px;box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;overflow:hidden}
+.cz-prev svg{width:150px;height:248px}
 .cz-head{flex:1}.cz-head h3{margin:0 0 6px!important}.cz-head .hint{margin:0 0 12px}
 .cz-tools{flex-wrap:wrap;gap:10px}
 .cz-sec{margin:16px 0 0}.cz-sec h5{font:700 14px "DM Sans";margin:0 0 10px}
-.cz-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:12px}
-.cz-opts button{width:100%;height:auto;aspect-ratio:1;padding:8px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;display:grid;place-items:center;flex:none}
+.cz-opts{display:grid;grid-auto-flow:column;grid-auto-columns:84px;grid-template-rows:repeat(var(--rows,1),84px);gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 48px 10px 4px;margin:0 -4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);cursor:grab}
+.cz-opts::-webkit-scrollbar,.cz-sw::-webkit-scrollbar{display:none}
+.cz-opts button{width:84px;height:84px;padding:8px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;display:grid;place-items:center;flex:none}
 .cz-opts button svg{width:100%;height:100%}
 .cz-catrow{margin-top:14px;padding:12px 14px;border:2.5px dashed var(--line);border-radius:20px}.cz-catrow h5{margin:0 0 10px;font:700 14px "DM Sans"}
 .cz-none{font:700 13px "DM Sans";color:var(--muted)}
 .cz-sec h5 .req{font-weight:500}
 .cz-opts button.on{background:var(--lime);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
-.cz-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:12px;justify-items:center}
-.cz-sw button{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);padding:0;flex:none}
+.cz-sw{display:grid;grid-auto-flow:column;grid-auto-columns:42px;gap:12px;align-items:center;overflow-x:auto;padding:8px 48px 8px 8px;margin:-4px -4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+.cz-sw button{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);padding:0;flex:none}
 .cz-sw button.on{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--ink)}
-.cz-foot{margin-top:24px}
+.cz-foot{position:sticky;bottom:0;z-index:3;margin:22px -28px 0;padding:14px 28px 24px;background:var(--cream);border-top:2.5px dashed var(--line)}
+.cz-foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:70px;background:linear-gradient(rgba(255,246,233,0),var(--cream) 90%);pointer-events:none;transition:opacity .25s}
+.cz-more{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:#fff;font:700 12px "DM Sans";padding:6px 12px;border-radius:999px;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+#sheet.at-end .cz-foot::before,#sheet.at-end .cz-more{opacity:0}
 .looks button{border:3px solid var(--ink);border-radius:24px;background:#fff;padding:6px;display:grid;justify-items:center;gap:4px;font:700 13px "DM Sans"}
 .looks button.on{background:var(--lime);box-shadow:0 4px 0 var(--ink)}
 .looks .av{width:72px;height:72px}
@@ -239,6 +265,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="stage"><div id="device">
   <div id="room">
     <div class="ground"></div>
+    <svg id="props" viewBox="0 0 834 300" aria-hidden="true">
+      <rect x="0" y="229" width="834" height="12" fill="#111" opacity=".07"/>
+      <g stroke="#111" stroke-width="2" opacity=".12"><path d="M417 232 L-80 300M417 232 L130 300M417 232 L330 300M417 232 L505 300M417 232 L705 300M417 232 L915 300"/></g>
+      <g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="430" y="44" width="128" height="104" rx="14" fill="#D5F2FF"/><path d="M494 44v104M430 96h128" fill="none"/>
+        <path d="M444 132c10-10 22-10 30 0" fill="none" opacity=".5"/>
+        <path d="M262 0v40" fill="none"/><path d="M240 40h44l12 26h-68z" fill="#FF7A59"/><circle cx="262" cy="72" r="6" fill="#FFE14D"/>
+        <rect x="574" y="196" width="40" height="36" rx="6" fill="#FF7A59"/><path d="M594 196c-8-26-30-34-34-50 18 4 30 16 34 30 2-22 16-36 30-42-2 20-14 34-28 44" fill="#D4F24A"/>
+        <rect x="88" y="150" width="96" height="10" rx="4" fill="#fff"/><rect x="98" y="122" width="16" height="28" rx="3" fill="#C7B3FF"/><rect x="118" y="128" width="14" height="22" rx="3" fill="#7FD8FF"/><circle cx="154" cy="139" r="11" fill="#FFE14D"/>
+      </g>
+    </svg>
     <div id="sparks"></div>
     <div class="sun"><b id="clock">18:24</b><small id="date">Wed, 26 Nov</small></div>
   </div>
@@ -269,8 +306,8 @@ const HP={"hm1-p-000001":{"s":"head","n":"fluffy-bob","g":"<g transform=\"transl
 {
 const $=s=>document.querySelector(s), dev=$('#device');
 const PH=window.WGV==='phone'; dev.classList.toggle('phone',PH);
-const G=PH?{W:393,H:852,room:()=>200,scale:()=>.47,xPos:x=>8+x*.6,xInv:px=>(px-8)/.6,floor:()=>174,rc:[196,400,122,75]}
- :{W:834,H:1194,room:v=>v==='today'?300:190,scale:v=>v==='today'?1:.62,xPos:(x,v)=>v==='today'?x:x*.75+30,xInv:(px,v)=>v==='today'?px:(px-30)/.75,floor:v=>v==='today'?266:160,rc:[417,520,185,110]};
+const G=PH?{W:393,H:852,room:()=>200,scale:()=>.47,xPos:x=>8+x*.6,xInv:px=>(px-8)/.6,floor:()=>174,rc:[196,400,122,75],depth:22}
+ :{W:834,H:1194,room:v=>v==='today'?300:190,scale:v=>v==='today'?1:.62,xPos:(x,v)=>v==='today'?x:x*.75+30,xInv:(px,v)=>v==='today'?px:(px-30)/.75,floor:v=>v==='today'?266:160,rc:[417,520,185,110],depth:30};
 let owner=null; try{owner=sessionStorage.getItem('wgos-owner')}catch(e){}
 const BG={Lena:'#DCE5D6',Max:'#DCE3EE',Sara:'#F1DDD3',Jonas:'#EFE7CF',Noa:'#F3DCCF',Kim:'#E6E0F7',Ari:'#EDF5CF'};
 const ALL_LOOKS=['Noa','Kim','Ari','Lena','Max','Sara','Jonas'];
@@ -341,6 +378,7 @@ const avLook=(l,size=48)=>`<span class="av" style="width:${size}px;height:${size
 const av=(p,size=48)=>`<span class="av" style="width:${size}px;height:${size}px;background:${PB(p)}" title="${esc(p)}"><svg viewBox="2 -1 76 76" style="${LK(p).style}">${LK(p).head}</svg></span>`;
 let view={name:'today'},filter='all',personTab='Lena',shopScope='communal',mode='wg',me=null,mePriv=true,calAll=false;
 const isMe=()=>mode==='me'&&me;
+const WGN=()=>(S&&S.wg)||'The Cave Dwellers';
 /* ---------- scale ---------- */
 let scale=1;
 const fit=()=>{scale=Math.min(1,(innerHeight-30)/(G.H+20),(innerWidth-20)/(G.W+20));dev.style.transform=`translate(-50%,-50%) scale(${scale})`};
@@ -355,8 +393,9 @@ const tick=()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString(
 function chrome(){
   const compact=PH||view.name!=='today'; dev.classList.toggle('compact',compact); dev.classList.toggle('me',!!isMe());
   $('#room').style.height=G.room(view.name)+'px'; $('#room .ground').style.height=PH?'46px':compact?'62px':'70px';
+  {const k=sc(),gt=G.room(view.name)-(PH?46:compact?62:70);$('#props').style.transform=`translate(${k===1?0:PH?8:30}px,${gt-230*k}px) scale(${k})`}/* props shrink with the characters and stand on the same floor */
   document.querySelectorAll('.spark').forEach(s=>s.style.top=(compact? s.dataset.y*.55 : s.dataset.y)+'px');
-  $('#wgSt').textContent=isMe()?(PH?`Hi ${me}`:`${me}’s space`):'The Cave Dwellers';
+  $('#wgSt').textContent=isMe()?(PH?`Hi ${me}`:`${me}’s space`):WGN();
   $('#wgSt').style.opacity=(compact&&!PH)?0:1; $('#wgSt').style.pointerEvents=(compact&&!PH)?'none':'';
   const t=TITLES[view.name]; $('#titleSt').hidden=!t; if(t){$('#titleSt').textContent=isMe()&&view.name!=='chat'?(view.name==='calendar'?'My week':'My '+t[0]):t[0];$('#titleSt').style.background=t[1]}
   $('#modeSw').style.display=PH?'':'none';
@@ -380,9 +419,11 @@ const taskRow=t=>`<div class="trow ${t.done?'isdone':''}" data-id="${t.id}">
   <span class="sticker ${t.done?'st-done':prioSt[t.prio]}">${esc(dueLabel(t))}</span>
   <button class="ibtn" data-act="t-menu" data-id="${t.id}" aria-label="More actions">${ic('more')}</button></div></div>`;
 const shopRow=s=>`<div class="srow ${s.bought?'bought':''}" data-drop="shop:${s.id}" ${s.private?'style="background:var(--sky-s)"':''}><button class="chk ${s.bought?'on':''}" data-act="s-tick" data-id="${s.id}" aria-label="Tick off ${esc(s.item)}">${s.bought?ic('check'):''}</button><div class="tt"><b>${s.private?lock():''}${esc(s.item)}</b><small>${esc([s.amt,s.private?'only on your list':s.scope==='communal'?'added by '+s.by:'for '+s.scope].filter(Boolean).join(' · '))}</small></div>
- ${s.bought?`<span class="sticker st-done">Bought${s.buyer?' · '+esc(s.buyer):''}</span>`:s.private?'':s.buyer?`<button class="row" style="border:0;background:none" data-act="s-claim" data-id="${s.id}">${av(s.buyer,36)}<span class="sticker st-lilac">${esc(s.buyer)} buys</span></button>`:`<button class="pill" data-act="s-claim" data-id="${s.id}">${sic('plus')}I’ll get it</button>`}
+ ${s.bought?`<span class="sticker st-done">Bought${s.buyer?' · '+esc(s.buyer):''}</span>`:s.private?'':s.buyer?`<button class="row" style="border:0;background:none" data-act="s-claim" data-id="${s.id}">${av(s.buyer,36)}<span class="sticker st-lilac">${esc(s.buyer)} buys</span></button>`:(PH||isMe()?`<button class="pill" data-act="s-claim" data-id="${s.id}">${sic('plus')}I’ll get it</button>`:`<button class="pill" data-act="s-claim" data-id="${s.id}" aria-haspopup="menu">${sic('user')}Who gets it?</button>`)}
  <button class="ibtn" data-act="s-del" data-id="${s.id}" aria-label="Delete ${esc(s.item)}">${ic('trash')}</button></div>`;
-const agendaRow=e=>`<button class="agenda" style="background:${e.private?'#fff':{event:'var(--lilac)',laundry:'var(--sky)',dinner:'var(--yellow)',chore:'var(--coral)'}[e.type]};${e.private?'border-style:dashed':''}" data-act="ev" data-id="${e.id}" data-drop="event:${e.id}"><span class="tm">${DN[e.day]}<br><small>${fmtT(e.s)}</small></span><span class="tt"><b>${e.private?lock():''}${esc(e.title)}</b><small>${e.private?'Private · WG sees “busy”':esc(e.ppl.join(', ')||'everyone welcome')}</small></span></button>`;
+/* people of an entry (or whoever added it) as heads in the bottom-right corner */
+const evPpl=(e,sz)=>{const ps=(e.ppl&&e.ppl.length?e.ppl:e.by?[e.by]:[]).filter(p=>S.people[p]);if(!ps.length)return '';const more=ps.length>3?`<i class="more">+${ps.length-3}</i>`:'';return `<span class="ppl">${ps.slice(0,3).map(p=>av(p,sz)).join('')}${more}</span>`};
+const agendaRow=e=>`<button class="agenda" style="background:${e.private?'#fff':{event:'var(--lilac)',laundry:'var(--sky)',dinner:'var(--yellow)',chore:'var(--coral)'}[e.type]};${e.private?'border-style:dashed':''}" data-act="ev" data-id="${e.id}" data-drop="event:${e.id}"><span class="tm">${DN[e.day]}<br><small>${fmtT(e.s)}</small></span><span class="tt"><b>${e.private?lock():''}${esc(e.title)}</b><small>${e.private?'Private · WG sees “busy”':esc(e.ppl.join(', ')||'everyone welcome')}</small></span>${e.private?'':evPpl(e,26)}</button>`;
 /* ---------- views ---------- */
 function vToday(){
   if(isMe()) return vMeToday();
@@ -446,7 +487,8 @@ function vShop(){
   const shopper=S.shop.find(s=>s.buyer&&!s.bought&&s.scope==='communal')?.buyer;
   if(!act().includes(personTab))personTab=act()[0];
   return `${shopper?`<div class="live">${av(shopper,36)}${esc(shopper)} is getting ${S.shop.filter(s=>s.buyer===shopper&&!s.bought).length} things — add stuff now!<span class="sp"></span><span class="sticker st-urgent" style="transform:none">Live</span></div>`:''}
-  <form class="addbar" data-act="s-add">${sic('plus',22,'#6B6B6B')}<input id="newItem" placeholder="Add an item…" aria-label="New item" autocomplete="off"><button type="button" class="chip ${shopScope==='communal'?'on':''}" data-act="s-scope" data-v="communal">Communal</button><button type="button" class="chip ${shopScope!=='communal'?'on':''}" data-act="s-scope" data-v="me">Just ${esc(personTab)}</button></form>
+  <form class="addbar" data-act="s-add" data-drop="addbar:x">${sic('plus',22,'#6B6B6B')}<input id="newItem" placeholder="Add an item…" aria-label="New item" autocomplete="off"><button type="button" class="chip ${shopScope==='communal'?'on':''}" data-act="s-scope" data-v="communal">Communal</button><button type="button" class="chip ${shopScope!=='communal'?'on':''}" data-act="s-scope" data-v="me">${PH?'My list':'Personal'}</button>${PH?'':`<button type="button" class="whobtn ${addWho?'set':''}" data-act="aw-pick" aria-haspopup="menu" aria-label="Who is adding: ${addWho?esc(addWho):'not picked'}">${addWho?av(addWho,30):`<span class="whoq">${sic('user',18)}</span>`}<span>${addWho?esc(addWho):'Who?'}</span><span class="caret" aria-hidden="true">▾</span></button>`}</form>
+  ${PH?'':`<p class="hint addtip">${addWho?`Adding as <b>${esc(addWho)}</b>${shopScope==='communal'?'':' to their own list'}.`:'Tap <b>Who?</b> or drag a flatmate onto the bar.'}</p>`}
   ${sec('Communal',com.length,'var(--lilac)','<span class="hint">Drag a flatmate onto an item to send them</span>')}
   <div class="stack">${com.map(shopRow).join('')||'<div class="empty">Fridge is full. Nothing to buy.</div>'}</div>
   ${sec('Individual',S.shop.filter(s=>s.scope!=='communal'&&!s.bought&&!s.private).length,'var(--sky)','<span class="hint">Others can pick it up for you</span>')}
@@ -455,17 +497,38 @@ function vShop(){
   ${bought.length?sec('Bought',bought.length,'var(--lime)',`<button class="pill" data-act="s-clear">${sic('trash')}Clear</button>`)+`<div class="stack">${bought.map(shopRow).join('')}</div>`:''}`;
 }
 let calDay=dow;
+/* phone calendar has three views, picked from a small menu: Day (list), 3 days (time grid), Week (compact grid) */
+const CALV=[['day','Day','List of one day'],['three','3 days','Time grid, roomy'],['week','Week','Whole week, compact']];
+let calView='day';try{calView=localStorage.getItem('wgos-calview')||'day'}catch(e){}if(!CALV.some(v=>v[0]===calView))calView='day';
+const calBar=()=>`<div class="row calbar"><button class="pill" data-act="calview" aria-haspopup="menu" aria-label="Calendar view: ${CALV.find(v=>v[0]===calView)[1]}">${sic('calendar',18)}${CALV.find(v=>v[0]===calView)[1]}<span class="caret" aria-hidden="true">▾</span></button><span class="sp"></span>${isMe()?`<button class="chip ${calAll?'':'on'}" data-act="cal-all" data-v="0">Only mine</button><button class="chip ${calAll?'on':''}" data-act="cal-all" data-v="1">Mine + WG</button>`:`<button class="pill lime" data-act="slot" data-d="${calDay}" data-h="19">${sic('plus')}Add</button>`}</div>`;
+const awayRows=()=>act().filter(p=>S.people[p].away&&(!isMe()||p===me)).map(p=>`<div class="live" style="background:var(--lime)">${av(p,22)}${sic('plane',16)}${esc(p)} away${S.people[p].until?' · back '+S.people[p].until:''}</div>`).join('');
+/* 'hide' | 'busy' | 'faded' | 'show' for the current viewer */
+const evShow=e=>{const mine=e.ppl.includes(me)||e.owner===me;if(e.private&&!(isMe()&&e.owner===me))return isMe()?'hide':'busy';if(isMe()&&!mine&&!calAll)return 'hide';return isMe()&&!mine?'faded':'show'};
+function vCalPhoneGrid(){
+  const three=calView==='three',st=three?Math.min(calDay,4):0,days=three?[st,st+1,st+2]:[0,1,2,3,4,5,6];
+  const W=359,pad=6,gut=three?32:26,gap=three?6:3,cw=(W-pad*2-gut-gap*(days.length-1))/days.length,hh=three?44:30,h0=8,h1=22,head=three?40:36,gy=pad+8,H=gy+(h1-h0)*hh+pad;
+  const cx=i=>pad+gut+i*(cw+gap),nh=nowH();
+  /* day headers sit above the grid so they stay visible while the hours scroll */
+  let h=`<div class="pcal"><div class="phead" style="height:${head}px">${days.map((d,i)=>`<button class="dhead ${d===dow?'on':''}" data-act="cal-day" data-v="${d}" style="left:${cx(i)}px;top:4px;width:${cw}px;height:${head-6}px" aria-label="${DN[d]} ${DAYS[d].getDate()}">${three?DN[d]:DN[d].slice(0,2)}<b>${DAYS[d].getDate()}</b></button>`).join('')}</div><div class="grid pgrid ${three?'':'wk'}" data-hh="${hh}" data-gy="${gy}" style="height:${H}px">`;
+  days.forEach((d,i)=>{if(d===dow)h+=`<div class="todaycol" style="left:${cx(i)}px;top:0;width:${cw}px;height:${H}px"></div>`});
+  for(let x=h0;x<h1;x++){h+=`<div class="hl" style="left:${pad+gut}px;right:${pad}px;top:${gy+(x-h0)*hh}px"></div><div class="hn" style="left:${pad}px;top:${gy+(x-h0)*hh-7}px;width:${gut-4}px">${String(x).padStart(2,'0')}</div>`;
+    days.forEach((d,i)=>h+=`<button aria-label="Add on ${DN[d]} at ${x}:00" data-act="slot" data-d="${d}" data-h="${x}" class="slot" style="left:${cx(i)}px;top:${gy+(x-h0)*hh}px;width:${cw}px;height:${hh}px"></button>`)}
+  S.events.filter(e=>days.includes(e.day)).sort((a,b)=>a.s-b.s).forEach(e=>{const v=evShow(e);if(v==='hide')return;const i=days.indexOf(e.day);
+    const top=gy+(Math.max(e.s,h0)-h0)*hh+1,ht=Math.max(three?26:22,(Math.min(e.e,h1)-Math.max(e.s,h0))*hh-3),pos=`left:${cx(i)}px;top:${top}px;width:${cw}px;min-height:${ht}px;z-index:2" data-col="${e.day}`;
+    if(v==='busy'){h+=`<div class="ev ev-busy ${three?'':'cmp'} ${e.owner?'hasppl':''}" style="${pos}" title="Private">${three?'Busy':''}${e.owner?`<span class="ppl">${av(e.owner,three?16:13)}</span>`:''}</div>`;return}
+    const pp=evPpl(e,three?16:13);h+=`<button class="ev ${e.private?'ev-private':'ev-'+e.type} ${v==='faded'?'faded':''} ${three?'':'cmp'} ${pp?'hasppl':''}" data-act="ev" data-id="${e.id}" data-drop="event:${e.id}" style="${pos}" aria-label="${esc(e.title)}, ${DN[e.day]} ${fmtT(e.s)}–${fmtT(e.e)}"><span class="evt">${e.private?lock():''}${esc(e.title)}</span>${three?`<small>${fmtT(e.s)}–<wbr>${fmtT(e.e)}</small>`:`<small>${fmtT(e.s)}</small>`}${pp}</button>`});
+  const ti=days.indexOf(dow);if(ti>=0&&nh>=h0&&nh<=h1)h+=`<div class="nowl" style="left:${cx(ti)-3}px;top:${gy+(nh-h0)*hh}px;width:${cw+6}px"></div>`;
+  return h+'</div></div>'}
 function vCalPhone(){
+  if(calView!=='day')return `${calBar()}${calView==='three'?`<div class="daystrip three">${DAYS.map((d,i)=>{const st=Math.min(calDay,4);return `<button class="${i>=st&&i<st+3?'on':''}" data-act="cal-day" data-v="${i}">${DN[i].slice(0,2)}<b>${d.getDate()}</b></button>`}).join('')}</div>`:''}${awayRows()}${vCalPhoneGrid()}`;
   const evs=S.events.filter(e=>e.day===calDay).sort((a,b)=>a.s-b.s);
   const rows=evs.map(e=>{const mine=e.ppl.includes(me)||e.owner===me;
     if(e.private&&!(isMe()&&e.owner===me)) return isMe()?'':`<div class="agenda" style="background:#F2EEE7;border-style:dashed;box-shadow:none"><span class="tm">${fmtT(e.s)}</span><span class="tt"><b>${e.owner?esc(e.owner):'Someone'} is busy</b><small>private</small></span></div>`;
     if(isMe()&&!mine&&!calAll) return '';
     return agendaRow(e).replace('class="agenda"',`class="agenda" ${isMe()&&!mine?'style="opacity:.4"':''}`).replace(/<span class="tm">[^<]*<br>/,'<span class="tm">');}).join('');
-  const aw=act().filter(p=>S.people[p].away&&(!isMe()||p===me));
-  return `<div class="daystrip">${DAYS.map((d,i)=>`<button class="${i===calDay?'on':''}" data-act="cal-day" data-v="${i}">${DN[i].slice(0,2)}<b>${d.getDate()}</b></button>`).join('')}</div>
-  ${aw.map(p=>`<div class="live" style="background:var(--lime)">${av(p,22)}${sic('plane',16)}${esc(p)} away${S.people[p].until?' · back '+S.people[p].until:''}</div>`).join('')}
-  ${isMe()?`<div class="row"><button class="chip ${calAll?'':'on'}" data-act="cal-all" data-v="0">Only mine</button><button class="chip ${calAll?'on':''}" data-act="cal-all" data-v="1">Mine + WG</button></div>`:''}
-  ${sec(calDay===dow?'Today':DN[calDay]+' '+DAYS[calDay].getDate(),evs.filter(e=>!e.private||(isMe()&&e.owner===me)).length,'var(--yellow)',`<button class="pill lime" data-act="slot" data-d="${calDay}" data-h="19">${sic('plus')}Add</button>`)}
+  return `${calBar()}<div class="daystrip">${DAYS.map((d,i)=>`<button class="${i===calDay?'on':''}" data-act="cal-day" data-v="${i}">${DN[i].slice(0,2)}<b>${d.getDate()}</b></button>`).join('')}</div>
+  ${awayRows()}
+  ${sec(calDay===dow?'Today':DN[calDay]+' '+DAYS[calDay].getDate(),evs.filter(e=>!e.private||(isMe()&&e.owner===me)).length,'var(--yellow)','')}
   <div class="stack">${rows||'<div class="empty">Nothing planned.</div>'}</div>`;
 }
 function vCal(){
@@ -482,10 +545,10 @@ function vCal(){
   /* entries never sit on top of each other: if one grows past its slot or times clash, later ones move down (see fitCal) */
   S.events.slice().sort((a,b)=>a.s-b.s).forEach(e=>{const top=gy+(e.s-h0)*hh+2,ht=Math.max(30,(e.e-e.s)*hh-4),pos=`left:${cx(e.day)}px;top:${top}px;width:${cw}px;min-height:${ht}px;z-index:2" data-col="${e.day}`;
     const mine=e.ppl.includes(me)||e.owner===me;
-    if(e.private&&!(isMe()&&e.owner===me)){if(!isMe())h+=`<div class="ev ev-busy" style="${pos}" title="Private">${e.owner?av(e.owner,20):''} Busy</div>`;return}
+    if(e.private&&!(isMe()&&e.owner===me)){if(!isMe())h+=`<div class="ev ev-busy ${e.owner?'hasppl':''}" style="${pos}" title="Private">Busy${e.owner?`<span class="ppl">${av(e.owner,20)}</span>`:''}</div>`;return}
     if(isMe()&&!mine&&!calAll)return;
     const faded=isMe()&&!mine?'faded':'';
-    h+=`<button class="ev ${e.private?'ev-private':'ev-'+e.type} ${faded}" data-act="ev" data-id="${e.id}" data-drop="event:${e.id}" style="${pos}">${e.private?lock():''}${esc(e.title)}<small>${fmtT(e.s)}–<wbr>${fmtT(e.e)}</small>${ht>62&&e.ppl.length?`<span class="ppl">${e.ppl.map(p=>av(p,20)).join('')}</span>`:''}</button>`});
+    h+=`<button class="ev ${e.private?'ev-private':'ev-'+e.type} ${faded} ${evPpl(e,20)?'hasppl':''}" data-act="ev" data-id="${e.id}" data-drop="event:${e.id}" style="${pos}">${e.private?lock():''}${esc(e.title)}<small>${fmtT(e.s)}–<wbr>${fmtT(e.e)}</small>${evPpl(e,20)}</button>`});
   if(nh>=h0&&nh<=h1) h+=`<div style="position:absolute;left:${cx(dow)-6}px;top:${gy+(nh-h0)*hh}px;width:${cw+12}px;height:3px;background:var(--coral)"></div><div style="position:absolute;left:${cx(dow)-10}px;top:${gy+(nh-h0)*hh-4.5}px;width:12px;height:12px;border-radius:50%;background:var(--coral);border:2px solid #111"></div>`;
   return h+'</div>';
 }
@@ -498,7 +561,7 @@ const personCard=p=>{const c=S.people[p];return `<div class="card" style="backgr
 function vSettings(){
   if(isMe()) return `${personCard(me)}<div class="row"><button class="pill big" data-act="mode-wg">${ic('users')}WG view</button><span class="sp"></span>${PH?`<button class="pill" data-act="swap-owner">${ic('user')}Demo: other phone owner</button>`:''}</div>`;
   const gone=people().filter(p=>S.people[p].left);
-  return `<div class="card" style="background:var(--lilac)"><h2 class="hfont" style="margin:0;font-size:24px">The Cave Dwellers</h2><div class="row" style="gap:18px;margin-top:14px;flex-wrap:wrap">${act().map(p=>`<button data-act="r-set" data-p="${esc(p)}" aria-label="${esc(p)}’s settings" style="display:grid;justify-items:center;gap:4px;font:700 12px 'DM Sans';border:0;background:none;padding:0">${av(p,56)}${esc(p)}</button>`).join('')}<button data-act="add-member" style="display:grid;justify-items:center;gap:4px;font:700 12px 'DM Sans';border:0;background:none;padding:0"><span class="av" style="width:56px;height:56px;background:#fff;border:2.5px solid #111;display:grid;place-items:center">${ic('plus')}</span>Add flatmate</button></div>
+  return `<div class="card" style="background:var(--lilac)"><div class="row"><h2 class="hfont" style="margin:0;font-size:24px">${esc(WGN())}</h2><button class="ibtn" data-act="wg-rename" aria-label="Rename the WG" title="Rename the WG">${ic('edit')}</button></div><div class="row" style="gap:18px;margin-top:14px;flex-wrap:wrap">${act().map(p=>`<button data-act="r-set" data-p="${esc(p)}" aria-label="${esc(p)}’s settings" style="display:grid;justify-items:center;gap:4px;font:700 12px 'DM Sans';border:0;background:none;padding:0">${av(p,56)}${esc(p)}</button>`).join('')}<button data-act="add-member" style="display:grid;justify-items:center;gap:4px;font:700 12px 'DM Sans';border:0;background:none;padding:0"><span class="av" style="width:56px;height:56px;background:#fff;border:2.5px solid #111;display:grid;place-items:center">${ic('plus')}</span>Add flatmate</button></div>
   <p style="margin:12px 0 0;font:500 14px 'DM Sans'">Private tasks, lists and personal settings live in each person’s <b>Me</b> view on their phone.</p></div>
   ${gone.map(p=>`<div class="card" style="background:var(--cream);padding:10px 16px;box-shadow:none;border-style:dashed"><div class="srow2">${av(p,36)}<div class="tt"><b>${esc(p)} moved out</b><small>Invite them back any time</small></div><button class="pill" data-act="rejoin" data-p="${esc(p)}">${ic('plus')}Invite back</button></div></div>`).join('')}
   <div class="card" style="background:#fff;padding:14px 20px"><b class="hfont" style="font-size:17px">Prototype</b>
@@ -525,9 +588,9 @@ const czFig=f=>{const L=lookOf(f);return `<svg viewBox="-10 -10 100 204" aria-hi
 function czOpen(p,next){closeAll();cz={p,f:fitOf(p),next};setTimeout(()=>{openSheet(`<div class="cz" style="${fitStyle(cz.f)}">
   <div class="cz-top"><div class="cz-prev" style="background:${cz.f.bg}">${czFig(cz.f)}</div><div class="cz-head"><h3>${next?`Make ${esc(p)} yours`:`${esc(p)}’s character`}</h3><p class="hint">${next?'Pick hair, outfit and colours. You can change it any time in Settings.':'Everyone sees your new look in the room, on tasks and in the calendar.'}</p>
    <div class="row cz-tools"><button type="button" class="pill" data-act="cz-rand">Surprise me</button><button type="button" class="pill" data-act="cz-base">${ic('undo')}Original look</button></div></div></div>
-  ${CZ_PARTS.map(([k,l,vb])=>`<section class="cz-sec"><h5>${l}</h5><div class="cz-opts" role="radiogroup" aria-label="${l}">${CZ_OPTS[k].map(id=>{const cat=id==='cat',sid=cat?CATS[0][0]:id;return `<button type="button" role="radio" data-act="cz-part" data-k="${k}" data-v="${id}" aria-label="${l}: ${cat?'cat':czNice(HP[sid].n)}" title="${cat?'Cat':czNice(HP[sid].n)}">${HP[sid].n==='none'?'<span class="cz-none">None</span>':`<svg viewBox="${vb}">${HP[sid].g}</svg>`}</button>`}).join('')}</div>${k==='item'?`<div class="cz-catrow" id="czCat"><h5>Cat colour</h5><div class="cz-sw" role="radiogroup" aria-label="Cat colour">${CATS.map(([id,l,c])=>`<button type="button" role="radio" data-act="cz-cat" data-v="${id}" style="background:${c}" aria-label="${l} cat" title="${l}"></button>`).join('')}</div></div>`:''}</section>`).join('')}
-  ${CZ_COLS.map(([k,l])=>`<section class="cz-sec"><h5>${l}</h5><div class="cz-sw" role="radiogroup" aria-label="${l}">${SW[k].map(c=>`<button type="button" role="radio" data-act="cz-col" data-k="${k}" data-v="${c}" style="background:${c}" aria-label="${l} ${c}"></button>`).join('')}</div></section>`).join('')}
-  <div class="row cz-foot"><button type="button" class="pill big" data-act="close">${next?'Skip':'Cancel'}</button><span class="sp"></span><button type="button" class="pill big lime" data-act="cz-save">${ic('check')}Save look</button></div></div>`);czSync();czCrop()},60)}
+  ${CZ_PARTS.map(([k,l,vb])=>`<section class="cz-sec"><h5>${l} <i class="req">${CZ_OPTS[k].length} options${CZ_OPTS[k].length>8?' · scroll →':''}</i></h5><div class="cz-opts" data-hscroll style="--rows:${CZ_OPTS[k].length>16?2:1}" role="radiogroup" aria-label="${l}">${CZ_OPTS[k].map(id=>{const cat=id==='cat',sid=cat?CATS[0][0]:id;return `<button type="button" role="radio" data-act="cz-part" data-k="${k}" data-v="${id}" aria-label="${l}: ${cat?'cat':czNice(HP[sid].n)}" title="${cat?'Cat':czNice(HP[sid].n)}">${HP[sid].n==='none'?'<span class="cz-none">None</span>':`<svg viewBox="${vb}">${HP[sid].g}</svg>`}</button>`}).join('')}</div>${k==='item'?`<div class="cz-catrow" id="czCat"><h5>Cat colour</h5><div class="cz-sw" data-hscroll role="radiogroup" aria-label="Cat colour">${CATS.map(([id,l,c])=>`<button type="button" role="radio" data-act="cz-cat" data-v="${id}" style="background:${c}" aria-label="${l} cat" title="${l}"></button>`).join('')}</div></div>`:''}</section>`).join('')}
+  ${CZ_COLS.map(([k,l])=>`<section class="cz-sec"><h5>${l}</h5><div class="cz-sw" data-hscroll role="radiogroup" aria-label="${l}">${SW[k].map(c=>`<button type="button" role="radio" data-act="cz-col" data-k="${k}" data-v="${c}" style="background:${c}" aria-label="${l} ${c}"></button>`).join('')}</div></section>`).join('')}
+  <div class="row cz-foot"><span class="cz-more" aria-hidden="true">More options below ↓</span><button type="button" class="pill big" data-act="close">${next?'Skip':'Cancel'}</button><span class="sp"></span><button type="button" class="pill big lime" data-act="cz-save">${ic('check')}Save look</button></div></div>`);czSync();czCrop();const sh=$('#sheet');sh.classList.add('cz-on');const f=()=>sh.classList.toggle('at-end',sh.scrollTop+sh.clientHeight>=sh.scrollHeight-6);sh.onscroll=f;f()},60)}
 /* small items and glasses get a thumbnail cropped to the drawing itself */
 function czCrop(){document.querySelectorAll('#sheet [data-k=item] svg,#sheet [data-k=glasses] svg').forEach(v=>{try{const b=v.firstElementChild.getBBox();if(!b.width)return;const sz=Math.max(b.width,b.height)*1.25,cx=b.x+b.width/2,cy=b.y+b.height/2;v.setAttribute('viewBox',`${cx-sz/2} ${cy-sz/2} ${sz} ${sz}`)}catch(_){}})}
 function czSync(){const w=$('#sheet .cz');if(!w||!cz)return;const f=cz.f;w.setAttribute('style',fitStyle(f));const pv=w.querySelector('.cz-prev');pv.style.background=f.bg;pv.innerHTML=czFig(f);
@@ -540,10 +603,12 @@ function fitCal(){const g=$('#content .grid');if(!g)return;const cols={};g.query
   Object.values(cols).forEach(list=>{list.sort((a,b)=>a.offsetTop-b.offsetTop);let prev=-1;list.forEach(el=>{if(el.offsetTop<prev+4)el.style.top=(prev+4)+'px';prev=el.offsetTop+el.offsetHeight;maxB=Math.max(maxB,prev)})});
   let H=Math.max(g.clientHeight,maxB+20);g.insertAdjacentHTML('beforeend',`<div aria-hidden="true" style="position:absolute;left:0;top:${H-1}px;width:1px;height:1px"></div>`);
   /* the week never runs under the floating nav: it scrolls inside its own frame instead */
-  const ct=view.name==='today'?270:160,avail=$('#nav').offsetTop-ct-g.offsetTop-22;/* uses the content panel's resting position, so it is right even mid-transition */
-  g.style.height=Math.min(H,Math.max(320,avail))+'px';g.style.overflowY=H>avail?'auto':'hidden';$('#content').style.paddingBottom='24px'}
-function render(keep){const c=$('#content');const st=c.scrollTop;chrome();c.innerHTML=VIEWS[view.name]();c.style.paddingBottom='';fitCal();c.scrollTop=keep?st:0;placeChars();drawCoach()}
-function go(name,extra={}){view={name,...extra};closeAll();render()}
+  const ct=PH?200:view.name==='today'?270:160,avail=$('#nav').offsetTop-ct-g.offsetTop-22;/* uses the content panel's resting position, so it is right even mid-transition */
+  const mn=PH?220:320;g.style.height=Math.min(H,Math.max(mn,avail))+'px';g.style.overflowY=H>Math.max(mn,avail)?'auto':'hidden';if(avail>=mn)$('#content').style.paddingBottom='24px';/* if it can't fit (tour card open), the page keeps its padding so it scrolls clear of the nav */
+  if(g.dataset.hh)g.scrollTop=Math.max(0,(Math.min(nowH(),21)-8-1)*+g.dataset.hh)/* phone: start near the current hour */}
+function render(keep){const c=$('#content');const st=c.scrollTop;chrome();c.innerHTML=VIEWS[view.name]();c.style.paddingBottom='';drawCoach();fitCal();c.scrollTop=keep?st:0;placeChars();/* tour card first: on the phone it pushes the page down before the calendar is fitted */
+  if(lastAdded){const r=document.querySelector(`#content .srow[data-drop="shop:${lastAdded}"]`);lastAdded=null;if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}}}
+function go(name,extra={}){if(name!==view.name&&!PH)addWho=null;view={name,...extra};closeAll();render()}
 /* ---------- modes ---------- */
 let lastAct=Date.now();
 function enterMe(p){mode='me';me=p;lastAct=Date.now();emit('me',{p});go(view.name==='task'?'tasks':view.name)}
@@ -562,14 +627,14 @@ function removeTask(id){if(S.tut&&id===S.tut.onboard){toast('Keep “Do the onbo
 function animateOut(id,fn){const r=document.querySelector(`.trow[data-id="${id}"]`);if(r){r.style.height=r.offsetHeight+'px';r.offsetHeight;r.classList.add('gone');setTimeout(()=>{fn();render(true)},230)}else{fn();render(true)}}
 /* ---------- sheet ---------- */
 function openSheet(html){$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#sheet').querySelector('input,button')?.focus(),300)}
-function closeAll(){if(cz&&cz.next){const n=cz.next;cz=null;setTimeout(n,300)}cz=null;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');closeRadial();$('#menu').style.display='none'}
+function closeAll(){$('#sheet').classList.remove('cz-on','at-end');$('#sheet').onscroll=null;if(cz&&cz.next){const n=cz.next;cz=null;setTimeout(n,300)}cz=null;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');closeRadial();$('#menu').style.display='none'}
 $('#scrim').addEventListener('click',closeAll);
 addEventListener('keydown',e=>{lastAct=Date.now();if(e.key==='Escape')closeAll()});
 const segP=(name,sel,extra=[],excl)=>`<div class="seg" data-seg="${name}">${[...extra,...act().filter(p=>p!==excl)].map(p=>`<button type="button" class="${p===sel?'on':''}" data-v="${esc(p)}">${S.people[p]?av(p,28):''}${p==='communal'?'Communal':esc(p)}</button>`).join('')}</div>`;
 const segT=(name,opts,sel)=>`<div class="seg" data-seg="${name}">${opts.map(([v,l])=>`<button type="button" class="${v===sel?'on':''}" data-v="${v}">${l}</button>`).join('')}</div>`;
 const segVal=n=>$(`#sheet [data-seg="${n}"] .on`)?.dataset.v;
 /* on the shared screen nobody is signed in, so whoever adds something picks themselves; there is no default */
-const byRow=(sel,label='Added by')=>`<div class="f"><span>${label} <i class="req">pick one</i></span>${segP('by',act().includes(sel)?sel:'')}</div>`;
+const byRow=(sel,label='Added by')=>{const v=act().includes(sel)?sel:PH&&act().includes(owner)?owner:'';return `<div class="f"><span>${label}${v?'':' <i class="req">pick one</i>'}</span>${segP('by',v)}</div>`};
 function needBy(){if(segVal('by'))return segVal('by');const g=$('#sheet [data-seg="by"]');g.classList.remove('need');g.offsetWidth;g.classList.add('need');g.scrollIntoView({block:'center',behavior:'smooth'});toast('Pick who is adding this');return null}
 const privRow=(on,msg)=>isMe()?`<button type="button" class="privrow ${on?'on':''}" data-act="priv" aria-pressed="${!!on}">${sic('lock',26)}<span class="tt"><b>Private</b><small>${msg}</small></span><span class="tog ${on?'on':''}" aria-hidden="true"></span></button>`:'';
 const isPriv=()=>!!$('#sheet .privrow.on');
@@ -604,7 +669,7 @@ const hm=v=>{const[a,b]=v.split(':').map(Number);return a+(b||0)/60};
 /* WG OS intro tour: works only with entries it creates itself (the onboarding task, one calendar entry, one shopping item) */
 const TO=()=>S.tut;
 const STEPS=[
- (p)=>[`Welcome to WG OS, ${p}!`,`WG OS is how The Cave Dwellers share chores, shopping and plans. We added the task “Do the onboarding” for you. Work through these steps and tick it off at the end.`,[['tut-next','Let’s start','lime']]],
+ (p)=>[`Welcome to WG OS, ${p}!`,`WG OS is how ${esc(WGN())} share chores, shopping and plans. We added the task “Do the onboarding” for you. Work through these steps and tick it off at the end.`,[['tut-next','Let’s start','lime']]],
  (p)=>[`Meet your character`,`Every flatmate lives up in the room. That’s you (bouncing). Tap yourself to open your quick menu.`,[]],
  (p)=>[`Book the washing machine`,`In your menu pick “Calendar entry” (or tap a free slot in the Calendar), choose Laundry and save.`,[['tut-go','Open Calendar','','calendar']]],
  (p,t)=>[`…and cancel it again`,`Plans change. Tap your entry “${t.ev}” in the Calendar and delete it.`,[['tut-go','Open Calendar','','calendar']]],
@@ -621,7 +686,32 @@ function drawCoach(){const c=$('#coach');document.querySelectorAll('.ch.glow').f
   if(!tourOn()){c.classList.remove('on');return}
   const t=TO();const [h,b,btns]=STEPS[t.step](esc(t.p),{ev:esc(t.evTitle||'your entry'),item:esc(t.itemName||'it')});
   c.innerHTML=`<div class="row">${av(t.p,36)}<span class="hint">WG OS tour · step ${t.step+1} of ${STEPS.length}</span></div><h4>${h}</h4><p>${b}</p><div class="row"><div class="dots">${STEPS.map((_,i)=>`<i class="${i<t.step?'on':i===t.step?'now':''}"></i>`).join('')}</div><span class="sp"></span>${btns.map(([a,l,cl,v])=>`<button class="pill ${cl}" data-act="${a}" ${v?`data-v="${v}"`:''}>${l}</button>`).join('')}</div>`;
-  c.classList.add('on'); if([1,5].includes(t.step)&&C[t.p])C[t.p].el.classList.add('glow')}
+  c.classList.add('on'); if([1,5].includes(t.step)&&C[t.p])C[t.p].el.classList.add('glow');
+  if(PH)dev.style.setProperty('--coachH',c.offsetHeight+'px');
+  const q=t.step===4?tutOther(t):null;if(q&&C[q])C[q].el.classList.add('glow');
+  tutHL()}
+/* where each step happens; the nav button lights up until you are on the right page, then the thing to use lights up */
+const tutOther=t=>act().find(x=>x!==t.p&&!S.people[x].away&&visible(x))||act().find(x=>x!==t.p);
+function tutTarget(t){const row=`.trow[data-id="${t.onboard}"] .tcard`;
+  return [null,null,{v:'calendar',sel:PH?'[data-act=calview]':'#fab'},{v:'calendar',sel:`[data-act=ev][data-id="${t.evId}"]`},{v:'tasks',sel:row},{v:'tasks',sel:row},null,{v:'shopping',sel:'.addbar'},{v:'shopping',sel:`[data-act=s-del][data-id="${t.shopId}"]`},{v:'tasks',sel:row},null][t.step]}
+let hlStep=-1;
+function tutHL(){document.querySelectorAll('.tut-hl').forEach(x=>x.classList.remove('tut-hl'));ghostOff();if(!tourOn())return;const t=TO(),g=tutTarget(t);if(!g)return;
+  const on=view.name===g.v;
+  if(!on){document.querySelectorAll(`#nav [data-v="${g.v}"],#phoneHdr [data-v="${g.v}"],#coach [data-act=tut-go]`).forEach(x=>x.classList.add('tut-hl'));return}
+  const el=document.querySelector(g.sel==='#fab'?'#fab':'#content '+g.sel);if(!el)return;el.classList.add('tut-hl');
+  if(hlStep!==t.step){hlStep=t.step;setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),150)}
+  if(t.step===4||t.step===5)setTimeout(ghostOn,700)}
+/* a see-through copy of the flatmate floats from the room to the task, showing the drag */
+let ghostA=null;
+function ghostOff(){if(ghostA){ghostA.cancel();ghostA=null}$('#ghost')?.remove()}
+function ghostOn(){ghostOff();if(!tourOn())return;const t=TO();if(view.name!=='tasks'||![4,5].includes(t.step))return;if(people().some(q=>C[q]&&C[q].mode!=='walk'))return;
+  const q=t.step===4?tutOther(t):t.p,c=C[q],row=document.querySelector(`#content .trow[data-id="${t.onboard}"] .tcard`);if(!c||!row)return;
+  const dr=dev.getBoundingClientRect(),a=c.el.getBoundingClientRect(),b=row.getBoundingClientRect();
+  const x0=(a.left-dr.left)/scale,y0=(a.top-dr.top)/scale,x1=(b.left-dr.left)/scale+b.width/scale*.45-46,y1=(b.top-dr.top)/scale+b.height/scale/2-60;
+  if(y1<0||y1>G.H)return;const L=LK(q);const g=document.createElement('div');g.id='ghost';g.setAttribute('aria-hidden','true');
+  g.innerHTML=`<svg viewBox="-6 -6 92 200" style="${L.style}">${L.bottom}${L.body}${L.head}</svg>`;g.style.left=x0+'px';g.style.top=y0+'px';dev.appendChild(g);
+  const s0=a.width/scale/92;
+  ghostA=g.animate([{transform:`scale(${s0})`,opacity:0},{transform:`scale(${s0})`,opacity:.55,offset:.12},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.8) rotate(-8deg)`,opacity:.55,offset:.7},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.8) rotate(-8deg)`,opacity:0}],{duration:2200,iterations:Infinity,easing:'ease-in-out'})}
 function emit(type,d){const t=TO();if(!t)return;const s=t.step,p=t.p;let ok=false;
   if(s===1&&type==='radial'&&d.p===p)ok=true;
   if(s===2&&type==='ev-new'){t.evId=d.id;t.evTitle=d.title;ok=true}
@@ -646,8 +736,14 @@ function showPhone(p,from,msg){const n=S.tasks.filter(t=>t.who===p&&!t.done).len
   $('#phone').innerHTML=`<div class="ph-n"><header><span class="app">WG</span>WG OS<span class="sp"></span>now</header><b>${esc(from)} poked you</b>${msg?`<q>${esc(msg)}</q>`:''}<small>${n?`You have ${n} open task${n>1?'s':''}`:'No open tasks'}${nx?` · next: ${esc(nx.title)} ${DN[nx.day]} ${fmtT(nx.s)}`:''}</small>
   <div class="row"><button class="pill lime" data-act="ph-open" data-p="${esc(p)}">${sic('tasks')}Check tasks</button><button class="pill" data-act="ph-cal" data-p="${esc(p)}">${sic('calendar')}Events</button><span class="sp"></span><button class="pill" data-act="ph-close">Later</button></div>`;
   $('#phone').classList.add('on');clearTimeout(phoneT);phoneT=setTimeout(()=>$('#phone').classList.remove('on'),14000)}
-let qaItem=null;
-function addShop(it){S.shop.push(it);save();emit('shop-new',{id:it.id,item:it.item});toast(`${it.item} added`);render(true);setTimeout(()=>$('#newItem')?.focus(),0)}
+let qaItem=null,lastAdded=null;
+/* who is adding on the shared screen: picked from a menu or by dragging a flatmate onto the add bar. A phone knows its owner. */
+let addWho=null;const whoNow=()=>PH?owner:isMe()?me:addWho;
+function addShop(it){S.shop.push(it);if(it.scope!=='communal'&&!isMe())personTab=it.scope;lastAdded=it.id;save();emit('shop-new',{id:it.id,item:it.item});toast(`${it.item} added to ${it.private||isMe()?'your list':it.scope==='communal'?'Communal':it.scope+'’s list'}`);render(true);setTimeout(()=>$('#newItem')?.focus(),0)}
+/* side-scrolling option rows can be dragged with a mouse too */
+let hs=null;dev.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-hscroll]');if(!r||e.pointerType!=='mouse')return;hs={r,x:e.clientX,l:r.scrollLeft,moved:false}});
+addEventListener('pointermove',e=>{if(!hs)return;const dx=e.clientX-hs.x;if(Math.abs(dx)>5)hs.moved=true;if(hs.moved)hs.r.scrollLeft=hs.l-dx/scale});
+addEventListener('pointerup',()=>{if(hs&&hs.moved)lastSwipe=Date.now()-300;hs=null});
 /* ---------- clicks ---------- */
 let lastSwipe=0;
 dev.addEventListener('click',e=>{
@@ -672,18 +768,22 @@ dev.addEventListener('click',e=>{
   else if(a==='clear-done'){const keep=[...S.tasks];const d=S.tasks.filter(t=>t.done&&(isMe()?t.who===me:!t.private)&&!(S.tut&&t.id===S.tut.onboard));S.tasks=S.tasks.filter(t=>!d.includes(t));save();toast(`Cleared ${d.length} done task${d.length===1?'':'s'}`,()=>S.tasks=keep);render(true)}
   else if(a==='step'){const t=T(id);t.steps[+el.dataset.i].d=!t.steps[+el.dataset.i].d;save();render(true)}
   else if(a==='s-tick'){const s=S.shop.find(x=>x.id===id);s.bought=!s.bought;if(s.bought&&!s.buyer)s.buyer=me||s.by;save();render(true)}
-  else if(a==='s-del'){const i=S.shop.findIndex(x=>x.id===id);const [s]=S.shop.splice(i,1);save();emit('shop-del',{id});toast(`${s.item} deleted`,()=>S.shop.splice(i,0,s));render(true)}
-  else if(a==='s-claim')openClaim(el,id);
+  else if(a==='s-del'){const i=S.shop.findIndex(x=>x.id===id);if(i<0)return render(true);const [s]=S.shop.splice(i,1);save();emit('shop-del',{id});toast(`${s.item} deleted`,()=>S.shop.splice(i,0,s));render(true)}
+  else if(a==='s-claim'){const w=PH?owner:isMe()?me:null;/* the shared screen always asks who is buying */if(w){const s=S.shop.find(x=>x.id===id);if(!s)return;s.buyer=s.buyer===w?null:w;save();toast(s.buyer?`You’re getting ${s.item}`:`You’re no longer getting ${s.item}`);render(true)}else openClaim(el,id)}
+  else if(a==='aw-pick')popAt(el,`<div style="padding:8px 10px;font:700 13px 'DM Sans'">Who’s adding to the list?</div>${act().map(p=>`<button data-act="aw-set" data-p="${esc(p)}">${av(p,28)}${esc(p)}${addWho===p?' ✓':''}</button>`).join('')}<button data-act="aw-set" data-p="">${ic('close')}${addWho?'Clear':'Cancel'}</button>`);
+  else if(a==='aw-set'){addWho=el.dataset.p||null;$('#menu').style.display='none';render(true);setTimeout(()=>$('#newItem')?.focus(),0)}
   else if(a==='m-buy'){const s=S.shop.find(x=>x.id===id);s.buyer=el.dataset.p==='none'?null:el.dataset.p;save();$('#menu').style.display='none';render(true)}
   else if(a==='s-scope'){shopScope=el.dataset.v;render(true)}
   else if(a==='me-priv'){mePriv=el.dataset.v==='1';render(true)}
   else if(a==='s-person'){personTab=el.dataset.v;render(true)}
   else if(a==='s-clear'){const keep=[...S.shop];S.shop=S.shop.filter(s=>!(s.bought&&(isMe()?s.scope===me:!s.private)));save();toast('Bought items cleared',()=>S.shop=keep);render(true)}
   else if(a==='cal-all'){calAll=el.dataset.v==='1';render(true)}
-  else if(a==='cal-day'){calDay=+el.dataset.v;render(true)}
+  else if(a==='cal-day'){calDay=+el.dataset.v;if(calView==='week'){calView='day';try{localStorage.setItem('wgos-calview','day')}catch(_){}}render(true)}
+  else if(a==='calview')popAt(el,`<div style="padding:8px 10px;font:700 13px 'DM Sans'">Show calendar as</div>${CALV.map(([v,l,d])=>`<button role="menuitemradio" aria-checked="${v===calView}" data-act="calview-set" data-v="${v}">${ic(v==='day'?'tasks':'calendar')}<span class="tt"><b>${l}</b><small>${d}</small></span>${v===calView?ic('check'):''}</button>`).join('')}`);
+  else if(a==='calview-set'){calView=el.dataset.v;try{localStorage.setItem('wgos-calview',calView)}catch(_){}$('#menu').style.display='none';render()}
   else if(a==='slot')eventForm({day:+el.dataset.d,s:+el.dataset.h,e:+el.dataset.h+1});
   else if(a==='ev'){const ev=S.events.find(x=>x.id===id);if(ev)eventForm(ev)}
-  else if(a==='ev-del'){const i=S.events.findIndex(x=>x.id===id);const [ev]=S.events.splice(i,1);save();closeAll();emit('ev-del',{id});toast(`“${ev.title}” deleted`,()=>S.events.splice(i,0,ev));render(true)}
+  else if(a==='ev-del'){const i=S.events.findIndex(x=>x.id===id);if(i<0){closeAll();return render(true)}const [ev]=S.events.splice(i,1);save();closeAll();emit('ev-del',{id});toast(`“${ev.title}” deleted`,()=>S.events.splice(i,0,ev));render(true)}
   else if(a==='tog'){const p=el.dataset.p,k=el.dataset.k;S.people[p][k]=!S.people[p][k];if(k==='away'&&S.people[p][k])S.people[p].until=S.people[p].until||'';save();render(true)}
   else if(a==='priv'){el.classList.toggle('on');const on=el.classList.contains('on');el.querySelector('.tog').classList.toggle('on',on);el.setAttribute('aria-pressed',on);const w=$('#sheet #whoRow');if(w)w.hidden=on}
   else if(a==='reset'){S=seed();save();mode='wg';me=null;filter='all';personTab='Lena';buildChars();$('#phone').classList.remove('on');go('today');toast('Prototype reset to the start')}
@@ -692,7 +792,7 @@ dev.addEventListener('click',e=>{
   else if(a==='tut-for'){closeAll();if(isMe())exitMe();if(S.tut){const o=T(S.tut.onboard);if(o&&!o.done)S.tasks=S.tasks.filter(x=>x.id!==S.tut.onboard)}go('today');startTut(el.dataset.p)}
   else if(a==='tut-next'){S.tut.step++;save();drawCoach()}
   else if(a==='tut-go')go(el.dataset.v);
-  else if(a==='tut-end'){S.tut=null;save();drawCoach();toast('Welcome to The Cave Dwellers!')}
+  else if(a==='tut-end'){if(S.tut&&S.people[S.tut.p])delete S.people[S.tut.p].newbie;S.tut=null;save();drawCoach();toast(`Welcome to ${WGN()}!`)}
   else if(a==='tut-stop'){const t=S.tut;S.tut=null;if(t){const o=T(t.onboard);if(o&&!o.done)S.tasks=S.tasks.filter(x=>x.id!==t.onboard)}save();render(true);toast('Tour stopped')}
   else if(a==='leave'){const p=el.dataset.p,n=S.tasks.filter(t=>t.who===p&&!t.done&&!t.private).length;closeAll();setTimeout(()=>openSheet(`<div class="row" style="gap:14px;margin-bottom:12px">${av(p,56)}<h3 style="margin:0">${esc(p)}, leave The Cave Dwellers?</h3></div><p style="font:500 16px/1.45 'DM Sans';margin:0 0 18px">${n?`Your ${n} open WG task${n>1?'s go':' goes'} to whoever has the least on their plate. `:''}Your character leaves the room and you drop off shopping claims and events. You can be invited back.</p><div class="row"><button class="pill big" data-act="close">Stay</button><span class="sp"></span><button class="pill big coral" data-act="leave-yes" data-p="${esc(p)}">${ic('back')}Leave WG</button></div>`),60)}
   else if(a==='leave-yes'){const p=el.dataset.p,snap=JSON.stringify(S);S.people[p].left=true;const others=act();const load=q=>S.tasks.filter(t=>t.who===q&&!t.done).length;let moved=0;
@@ -710,9 +810,10 @@ dev.addEventListener('click',e=>{
   else if(a==='r-ev'){closeAll();setTimeout(()=>eventForm({},el.dataset.p),60)}
   else if(a==='r-set'){const p=el.dataset.p;closeAll();setTimeout(()=>openSheet(`<h3>${esc(p)}’s settings</h3>${personCard(p)}<div class="row" style="margin-top:16px"><span class="sp"></span><button class="pill big lime" data-act="close">Done</button></div>`),60)}
   else if(a==='swap-owner'){ownerSheet()}
-  else if(a==='qa-by'){if(!qaItem)return;const q=qaItem;qaItem=null;$('#menu').style.display='none';addShop({id:uid(),item:q.v,amt:'',scope:q.scope,by:el.dataset.p,buyer:null,bought:false})}
+  else if(a==='qa-by'){if(!qaItem)return;const q=qaItem;qaItem=null;$('#menu').style.display='none';addWho=el.dataset.p;addShop({id:uid(),item:q.v,amt:'',scope:q.scope||el.dataset.p,by:el.dataset.p,buyer:null,bought:false})}
   else if(a==='qa-cancel'){qaItem=null;$('#menu').style.display='none';$('#newItem')?.focus()}
   else if(a==='cz-open')czOpen(el.dataset.p);
+  else if(a==='wg-rename')openSheet(`<h3>Rename the WG</h3><form data-act="wg-save"><label class="f"><span>WG name</span><input name="wg" required maxlength="28" value="${esc(WGN())}" autocomplete="off"></label><div class="row"><button type="button" class="pill big" data-act="close">Cancel</button><span class="sp"></span><button class="pill big lime">${ic('check')}Save name</button></div></form>`);
   else if(a==='cz-part'||a==='cz-col'){if(!cz)return;const v=el.dataset.v;if(el.dataset.k==='item'&&isCat(cz.f.item))cz.cat=cz.f.item;cz.f[el.dataset.k]=v==='cat'?(isCat(cz.f.item)?cz.f.item:cz.cat||CATS[0][0]):v;czSync()}
   else if(a==='cz-cat'){if(!cz)return;cz.f.item=cz.cat=el.dataset.v;czSync()}
   else if(a==='cz-rand'){if(!cz)return;CZ_PARTS.forEach(([k])=>{const v=pick(CZ_OPTS[k]);cz.f[k]=v==='cat'?pick(CATS)[0]:v});CZ_COLS.forEach(([k])=>cz.f[k]=pick(SW[k]));czSync()}
@@ -726,16 +827,17 @@ dev.addEventListener('click',e=>{
   else if(a==='ph-close')$('#phone').classList.remove('on');
 });
 dev.addEventListener('submit',e=>{e.preventDefault();const f=e.target,a=f.dataset.act,d=new FormData(f);
-  if(a==='s-add'){const v=$('#newItem').value.trim();if(!v)return;if(!isMe()){qaItem={v,scope:shopScope==='communal'?'communal':personTab};popAt($('#newItem'),`<div style="padding:8px 10px;font:700 13px 'DM Sans'">Who’s adding ${esc(v)}?</div>${act().map(p=>`<button data-act="qa-by" data-p="${esc(p)}">${av(p,28)}${esc(p)}</button>`).join('')}<button data-act="qa-cancel">${ic('close')}Cancel</button>`);return}addShop({id:uid(),item:v,amt:'',scope:me,by:me,buyer:null,bought:false,private:mePriv})}
+  if(a==='s-add'){const v=$('#newItem').value.trim();if(!v)return;const w=isMe()?null:whoNow();if(w){addShop({id:uid(),item:v,amt:'',scope:shopScope==='communal'?'communal':w,by:w,buyer:null,bought:false});return}if(!isMe()){qaItem={v,scope:shopScope==='communal'?'communal':null};popAt($('#newItem'),`<div style="padding:8px 10px;font:700 13px 'DM Sans'">Who’s adding ${esc(v)}?</div>${act().map(p=>`<button data-act="qa-by" data-p="${esc(p)}">${av(p,28)}${esc(p)}</button>`).join('')}<button data-act="qa-cancel">${ic('close')}Cancel</button>`);return}addShop({id:uid(),item:v,amt:'',scope:me,by:me,buyer:null,bought:false,private:mePriv})}
   if(a==='task-save'){const id=f.dataset.id;const pv=isPriv();const by=isMe()?null:needBy();if(!isMe()&&!by)return;const data={title:d.get('title').trim(),desc:d.get('desc').trim(),who:isMe()?(f.dataset.id?T(f.dataset.id).who:me):segVal('who'),prio:segVal('prio'),when:segVal('when'),time:d.get('time').trim(),private:pv,steps:d.get('steps').split('\n').map(s=>s.trim()).filter(Boolean).map(t=>({t,d:false}))};
     if(id){const t=T(id);const old=t.steps;Object.assign(t,data);if(by)t.from=by;t.steps=data.steps.map(s=>({t:s.t,d:!!old.find(o=>o.t===s.t&&o.d)}));toast('Task updated')}else{const nid=uid();S.tasks.unshift({id:nid,from:isMe()?me:by,done:false,...data});emit('task-new',{id:nid,who:data.who});toast(pv?'Private task added':`Task added for ${data.who}`)}
     save();closeAll();render(true)}
   if(a==='shop-save'){const pv=isPriv();const by=isMe()?me:needBy();if(!by)return;const sc=isMe()?me:segVal('scope');const it={id:uid(),item:d.get('item').trim(),amt:d.get('amt').trim(),scope:sc,by,buyer:null,bought:false,private:pv};S.shop.push(it);if(sc!=='communal'&&!isMe())personTab=sc;save();closeAll();emit('shop-new',{id:it.id,item:it.item});toast(`${it.item} added to the list`);render(true)}
   if(a==='ev-save'){const id=f.dataset.id;const pv=isPriv();const by=isMe()?me:needBy();if(!by)return;let s=hm(d.get('s')),en=hm(d.get('e'));if(en<=s)en=s+1;const data={title:d.get('title').trim(),by,type:segVal('type'),day:+segVal('day'),s,e:en,private:pv,owner:pv?me:undefined,ppl:pv?[me]:isMe()?[...new Set([...(S.events.find(x=>x.id===id)?.ppl||[]),me])]:[...f.querySelectorAll('[data-multi] .on')].map(b=>b.dataset.v)};
     if(id)Object.assign(S.events.find(x=>x.id===id),data);else{const nid=uid();S.events.push({id:nid,...data});emit('ev-new',{id:nid,ppl:data.ppl,title:data.title})}save();closeAll();toast(id?'Entry updated':`${data.title} added to ${DN[data.day]}`);render(true)}
+  if(a==='wg-save'){const n=d.get('wg').trim().slice(0,28);if(!n)return;S.wg=n;save();closeAll();render(true);toast(`The WG is now called ${n}`)}
   if(a==='member-save'){const name=d.get('name').replace(/[^\p{L}\p{N} '\-]/gu,'').trim().slice(0,14);const look=f.querySelector('[data-seg=look] .on')?.dataset.v;
     if(!name||!look)return; if(S.people[name]&&!S.people[name].left){toast(`${name} already lives here`);return}
-    if(!S.people[name])S.order.push(name);S.people[name]={look,away:false,remind:true};save();closeAll();buildChars();go('today');toast(`${name} moved in!`);czOpen(name,()=>startTut(name))}
+    if(!S.people[name])S.order.push(name);S.people[name]={look,away:false,remind:true,newbie:true};save();closeAll();buildChars();go('today');toast(`${name} moved in!`);czOpen(name,()=>startTut(name))}
   if(a==='poke-send'){if(!segVal('from')){const g=$('#sheet [data-seg="from"]');g.classList.remove('need');g.offsetWidth;g.classList.add('need');toast('Pick who is poking');return}const p=f.dataset.p,from=segVal('from'),msg=d.get('msg').trim();closeAll();S.pokes=(S.pokes||[]).slice(-19);S.pokes.push({id:uid(),to:p,from,msg,t:Date.now()});save();emit('poke',{to:p});toast(`${p}’s phone just buzzed`);if(PH&&owner===p)checkPokes();C[p]?.el.classList.add('shake');setTimeout(()=>C[p]?.el.classList.remove('shake'),800);}
 });
 function addChooser(){const ctx=view.name;if(ctx==='shopping')return shopForm();if(ctx==='calendar')return eventForm();if(ctx==='tasks'||ctx==='task')return taskForm();
@@ -746,14 +848,15 @@ function addChooser(){const ctx=view.name;if(ctx==='shopping')return shopForm();
 /* ---------- popovers ---------- */
 function popAt(el,html){const m=$('#menu');m.innerHTML=html;m.style.display='block';const r=el.getBoundingClientRect(),d=dev.getBoundingClientRect();let x=(r.right-d.left)/scale-290,y=(r.bottom-d.top)/scale+8;const h=m.offsetHeight;if(y+h>G.H-120)y=(r.top-d.top)/scale-h-8;m.style.left=Math.max(16,x)+'px';m.style.top=y+'px'}
 function openMenu(el,id){const t=T(id);popAt(el,`<button data-act="t-done" data-id="${id}">${t.done?ic('undo')+'Not done yet':ic('check')+'Mark as done'}</button><button data-act="t-edit" data-id="${id}">${ic('edit')}Edit</button>${t.private?'':`<button data-act="m-assign" data-id="${id}">${ic('user')}Reassign</button>`}${t.when!=='later'&&!t.done?`<button data-act="m-snooze" data-id="${id}">${ic('clock')}Snooze</button>`:''}<button data-act="open-task" data-id="${id}">${ic('trash')}Delete… <small style="margin-left:auto;color:#6B6B6B;font-weight:500">in task</small></button>`)}
-function openClaim(el,id){const s=S.shop.find(x=>x.id===id);popAt(el,`<div style="padding:8px 10px;font:700 13px 'DM Sans'">Who’s getting ${esc(s.item)}?</div>${act().map(p=>`<button data-act="m-buy" data-id="${id}" data-p="${esc(p)}">${av(p,28)}${esc(p)}${s.buyer===p?' ✓':''}</button>`).join('')}${s.buyer?`<button class="red" data-act="m-buy" data-id="${id}" data-p="none">${ic('close')}Nobody</button>`:''}`)}
+function openClaim(el,id){const s=S.shop.find(x=>x.id===id);popAt(el,`<div style="padding:8px 10px;font:700 13px 'DM Sans'">Who’s getting ${esc(s.item)}?</div>${act().map(p=>`<button data-act="m-buy" data-id="${id}" data-p="${esc(p)}">${av(p,28)}${esc(p)}${s.buyer===p?' ✓':''}</button>`).join('')}${s.buyer?`<button class="red" data-act="m-buy" data-id="${id}" data-p="none">${ic('close')}Nobody</button>`:`<button data-act="qa-cancel">${ic('close')}Cancel</button>`}`)}
 /* ---------- assign ---------- */
 function assign(kind,id,p){
+  if(kind==='addbar'){addWho=p;render(true);toast(`${p} is adding to the list`);setTimeout(()=>$('#newItem')?.focus(),0);return}
   if(kind==='task'){const t=T(id);if(!t)return;if(t.private&&p!==t.who){toast('Private tasks can’t be reassigned');return}const old=t.who;t.who=p;save();toast(`${t.title} → ${p}${S.people[p].away?' (away!)':''}`,()=>t.who=old)}
   if(kind==='shop'){const s=S.shop.find(x=>x.id===id);if(!s)return;const old=s.buyer;s.buyer=p;s.bought=false;save();toast(`${p} buys ${s.item}`,()=>s.buyer=old)}
   if(kind==='event'){const ev=S.events.find(x=>x.id===id);if(!ev)return;if(ev.ppl.includes(p)){toast(`${p} is already in`);return}ev.ppl.push(p);save();toast(`${p} joins ${ev.title}`,()=>ev.ppl=ev.ppl.filter(x=>x!==p))}
   emit('assign',{kind,id,p});render(true)}
-const dropLabel=(kind,p)=>({task:`Assign to ${p}`,shop:`${p} buys it`,event:`${p} joins`})[kind];
+const dropLabel=(kind,p)=>({task:`Assign to ${p}`,shop:`${p} buys it`,event:`${p} joins`,addbar:`${p} is adding`})[kind];
 /* ---------- characters ---------- */
 let C={};
 function buildChars(){const ps=people();
@@ -761,7 +864,7 @@ function buildChars(){const ps=people();
   <g class="swing"><g class="legL" clip-path="url(#cl-${i})">${LK(p).bottom}</g><g class="legR" clip-path="url(#cr-${i})">${LK(p).bottom}</g><g class="torso">${LK(p).body}</g></g><g class="headg">${LK(p).head}</g></svg></div><div class="atag" data-i="${i}"></div>`).join('');
   const old=C;C={};
   ps.forEach((p,i)=>{const el=document.querySelector(`.ch[data-i="${i}"]`);const x0=old[p]?.x??(40+(i*137)%520);C[p]={el,tag:document.querySelector(`.atag[data-i="${i}"]`),svg:el.querySelector('svg'),swing:el.querySelector('.swing'),L:el.querySelector('.legL'),R:el.querySelector('.legR'),head:el.querySelector('.headg'),
-    x:x0,tx:x0,face:i%2?-1:1,phase:Math.random()*6,pause:.2+Math.random()*.8,mode:'walk',ang:0,av:0,hs:1,px:0,py:0,vx:0,revs:[]};bindChar(p)});placeChars()}
+    x:x0,tx:x0,face:i%2?-1:1,phase:Math.random()*6,pause:.2+Math.random()*.8,mode:'walk',spd:12+Math.random()*12,dep:old[p]?.dep??Math.random(),tdep:Math.random(),ang:0,av:0,hs:1,px:0,py:0,vx:0,revs:[]};bindChar(p)});placeChars()}
 const roomH=()=>G.room(view.name);
 const sc=()=>G.scale(view.name);
 const visible=p=>!S.people[p].left&&(!isMe()||p===me);
@@ -769,17 +872,23 @@ function placeChars(){people().forEach(p=>{const c=C[p];if(!c||c.mode==='drag'||
 function floorTop(){return G.floor(view.name)-200}
 const xPos=x=>G.xPos(x,view.name);
 let last=performance.now();
+/* a new spot to walk to: try a few, keep the one furthest from everyone else */
+function pickSpot(p,maxX){const others=people().filter(q=>q!==p&&C[q]&&visible(q)).map(q=>C[q].tx);let best=30,bd=-1;for(let i=0;i<8;i++){const x=30+Math.random()*(maxX-30);const d=others.length?Math.min(...others.map(o=>Math.abs(o-x))):999;if(d>bd){bd=d;best=x}}return best}
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const s=sc();
   const hold=S.tut&&[1,5].includes(S.tut.step)?S.tut.p:null;
-  people().forEach(p=>{const c=C[p];if(!c)return;const away=S.people[p].away||p===hold;
+  /* while the tour card covers the right of the room, everyone stays left of it so they can be grabbed */
+  const maxX=Math.max(60,Math.min(530,tourOn()&&!PH?G.xInv(dev.querySelector('#coach').offsetLeft-92*s-12,view.name):530));
+  people().forEach(p=>{const c=C[p];if(!c)return;const away=S.people[p].away||p===hold||S.people[p].newbie;
    if(c.mode==='walk'){
      if(away)c.tx=c.x;
-     if(Math.abs(c.tx-c.x)<2){c.moving=false;c.pause-=dt;if(c.pause<=0&&!away){c.tx=30+Math.random()*500;c.pause=.4+Math.random()*1.2}}
-     else{c.moving=true;const dir=Math.sign(c.tx-c.x);c.face=dir;c.x+=dir*Math.min(Math.abs(c.tx-c.x),18*dt);c.phase+=dt*4.2}
+     if(c.x>maxX)c.tx=maxX;else if(c.tx>maxX)c.tx=maxX;
+     if(Math.abs(c.tx-c.x)<2){c.moving=false;c.pause-=dt;if(c.pause<=0&&!away){c.tx=pickSpot(p,maxX);c.spd=Math.random()<.15?26+Math.random()*8:9+Math.random()*13;c.tdep=Math.random();c.pause=.3+Math.random()*2.6}}
+     else{c.moving=true;const dir=Math.sign(c.tx-c.x);c.face=dir;c.x+=dir*Math.min(Math.abs(c.tx-c.x),c.spd*dt);c.phase+=dt*4.2*(c.spd/18)}
+     c.dep+=(c.tdep-c.dep)*Math.min(1,dt*.8);
      const w=c.moving?Math.sin(c.phase):0, bob=c.moving?Math.abs(Math.cos(c.phase))*2:0;
      c.L.setAttribute('transform',`rotate(${w*13} 40 100)`);c.R.setAttribute('transform',`rotate(${-w*13} 40 100)`);
      c.swing.setAttribute('transform',`translate(0 ${-bob}) rotate(${c.moving?-2:0} 40 150)`);c.head.setAttribute('transform',`translate(0 ${-bob})`);
-     c.el.style.left=xPos(c.x)+'px';c.el.style.top=floorTop()+'px';c.el.style.transform=`scale(${s}) scaleX(${-c.face})`;
+     const k=1-.14*c.dep;c.el.style.left=xPos(c.x)+'px';c.el.style.top=(floorTop()-c.dep*G.depth*s)+'px';c.el.style.transform=`scale(${s*k}) scaleX(${-c.face})`;c.el.style.zIndex=10+Math.round((1-c.dep)*10);
    } else if(c.mode==='drag'){
      const acc=c.vx; c.av+=(-c.ang*55 - c.av*5 + acc*38)*dt; c.ang+=c.av*dt; c.ang=Math.max(-70,Math.min(70,c.ang)); c.vx*=.85;
      c.hs+=((c.poke?1.45:1.3)-c.hs)*Math.min(1,dt*14);
@@ -797,7 +906,7 @@ let hot=null;
 function bindChar(p){const c=C[p];let start=null;
   c.el.addEventListener('pointerdown',e=>{e.preventDefault();try{c.el.setPointerCapture(e.pointerId)}catch(_){}const d=toDev(e);start={x:d.x,y:d.y};c.lastX=d.x;c.ldir=0;c.revs=[];c.poke=false});
   c.el.addEventListener('pointermove',e=>{if(!start)return;const d=toDev(e);
-    if(c.mode!=='drag'&&Math.hypot(d.x-start.x,d.y-start.y)>8){c.mode='drag';c.el.classList.add('drag');c.el.style.transition='none';c.ang=0;c.av=0;c.hs=1;closeAll()}
+    if(c.mode!=='drag'&&Math.hypot(d.x-start.x,d.y-start.y)>8){c.mode='drag';c.el.classList.add('drag');$('#chars').classList.add('lift');c.el.style.zIndex=30;ghostOff();c.el.style.transition='none';c.ang=0;c.av=0;c.hs=1;closeAll()}
     if(c.mode==='drag'){const dx=d.x-c.lastX;c.vx=dx*3.6+c.vx*.4;
       if(Math.abs(dx)>5){const dir=Math.sign(dx);if(c.ldir&&dir!==c.ldir)c.revs.push(performance.now());c.ldir=dir}
       const tn=performance.now();c.revs=c.revs.filter(x=>tn-x<1100);
@@ -810,9 +919,9 @@ function bindChar(p){const c=C[p];let start=null;
     if(poked){setTimeout(()=>pokeSheet(p),120)}else if(h){const[k,id]=h.dataset.drop.split(':');assign(k,id,p)}
     c.mode='return';c.el.style.transition='left .55s cubic-bezier(.3,1.3,.5,1),top .55s cubic-bezier(.3,1.3,.5,1),transform .3s';
     if(d.y<roomH()&&!h&&!poked){c.x=c.tx=Math.max(20,Math.min(540,G.xInv(d.x-46,view.name)))}
-    c.el.style.left=xPos(c.x)+'px';c.el.style.top=floorTop()+'px';c.el.style.transform=`scale(${sc()}) scaleX(${-c.face})`;
+    c.el.style.left=xPos(c.x)+'px';c.el.style.top=(floorTop()-c.dep*G.depth*sc())+'px';c.el.style.transform=`scale(${sc()*(1-.14*c.dep)}) scaleX(${-c.face})`;
     c.swing.setAttribute('transform','');c.head.setAttribute('transform','');
-    setTimeout(()=>{c.mode='walk';c.pause=.5;c.el.style.transition=''},560)};
+    setTimeout(()=>{c.mode='walk';c.pause=.5;c.el.style.transition='';if(!people().some(q=>C[q]&&C[q].mode!=='walk'))$('#chars').classList.remove('lift')},560)};
   c.el.addEventListener('pointerup',end);c.el.addEventListener('pointercancel',end);
   c.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRadial(p)}});
 }
@@ -825,7 +934,7 @@ function openRadial(p){closeAll();const [cx,cy,R0,rh]=G.rc;
   const items=[['r-task','Assign task','tasks','var(--coral)'],['r-shop','Add to shopping','shopping','var(--lilac)'],['r-ev','Calendar entry','calendar','var(--yellow)'],['r-set','Settings','settings','var(--lime)']];
   if(!(isMe()&&p===me)&&me!==p)items.splice(2,0,['r-poke','Poke','bell','var(--sky)']);
   const R=R0,n=items.length;$('#radial').innerHTML=`<div class="rhead" style="left:${cx-rh}px;top:${cy-rh}px;background:${PB(p)}"><svg viewBox="8 2 64 64" style="${LK(p).style};width:100%;height:100%">${LK(p).head}</svg></div><div class="rname" style="left:${cx}px;top:${cy+rh+10}px">${esc(p)}${S.people[p].away?' · away':''}</div>`+
-   items.map(([a,l,i,bg],k)=>{const ang=(-150+k*(300/(n-1)))*Math.PI/180;const ang2=n===4?(-135+k*90)*Math.PI/180:ang;return `<button class="rbtn" data-act="${a}" data-p="${esc(p)}" style="left:${cx}px;top:${cy}px;background:${bg}" data-dx="${Math.cos(ang2)*R}" data-dy="${Math.sin(ang2)*R}">${ic(i)}${l}</button>`}).join('');
+   items.map(([a,l,i,bg],k)=>{const ang=(-150+k*(300/(n-1)))*Math.PI/180;const ang2=(135+(k+.5)*270/n)*Math.PI/180;/* 270° arc over the top, the name sits in the free bottom wedge */return `<button class="rbtn" data-act="${a}" data-p="${esc(p)}" style="left:${cx}px;top:${cy}px;background:${bg}" data-dx="${Math.cos(ang2)*R}" data-dy="${Math.sin(ang2)*R}">${ic(i)}${l}</button>`}).join('');
   $('#scrim').classList.add('on');requestAnimationFrame(()=>{$('#radial').classList.add('on');document.querySelectorAll('.rbtn').forEach((b,k)=>{b.style.transitionDelay=k*40+'ms';b.style.transform=`translate(${b.dataset.dx}px,${b.dataset.dy}px) scale(1)`})});
   emit('radial',{p});setTimeout(()=>$('.rbtn')?.focus(),200)}
 function closeRadial(){const r=$('#radial');r.classList.remove('on');r.querySelectorAll('.rbtn').forEach(b=>b.style.transform='translate(0,0) scale(.3)');setTimeout(()=>{if(!r.classList.contains('on'))r.innerHTML=''},300)}
