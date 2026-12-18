@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "WG OS: serve prototype",
+      "detail": "Builds the site into docs/ and serves it at http://localhost:8765",
+      "type": "shell",
+      "command": "./serve.sh",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

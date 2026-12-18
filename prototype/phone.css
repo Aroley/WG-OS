@@ -1,0 +1,80 @@
+#phoneHdr,#phoneBar{display:none}
+.phone{width:393px!important;height:852px!important;border-radius:48px!important;box-shadow:0 0 0 9px #2E2B28,0 30px 60px rgba(0,0,0,.25)!important}
+.phone #phoneBar{display:flex;position:absolute;left:26px;right:26px;top:8px;z-index:17;justify-content:space-between;align-items:center;font:800 17px "DM Sans";pointer-events:none}
+.phone #phoneBar span{font-size:10px;letter-spacing:1px}
+.phone #phoneHdr{display:flex;position:absolute;right:12px;top:40px;gap:6px;z-index:17}
+.phone #phoneHdr button{width:40px;height:40px;border-radius:50%;border:2.5px solid #111;background:#fff;display:grid;place-items:center;padding:0}
+.phone #room .sun{display:none}
+.phone .wg-st{left:14px;top:46px;font-size:13px;padding:7px 13px;border-width:3px;box-shadow:0 3px 0 #111;transform:rotate(-3deg);z-index:17}
+.phone .title-st{display:none!important}
+#device.phone .modesw{left:50%;top:176px;transform:translateX(-50%)}
+.phone #content{top:200px!important;padding:46px 14px 112px!important;border-radius:0;border-top:0}
+.phone #nav{left:12px;right:12px;bottom:16px;justify-content:space-between;align-items:center;border-width:3px;border-radius:26px;padding:6px}
+.phone #nav button{min-width:0;padding:7px 9px;font-size:10px;border-radius:18px}
+.phone #nav button svg{width:22px;height:22px}
+.phone #nav .plus{width:52px;height:52px;border-radius:50%!important;background:#fff;border:3px solid #111;display:grid;place-items:center;padding:0}
+.phone #fab{display:none}
+.phone #sheet{left:8px;right:8px;bottom:8px;padding:18px 16px 20px;border-radius:30px}
+.phone #sheet h3{font-size:19px}
+.phone .pill.big{font-size:13px;padding:11px 15px;border-width:2.5px;box-shadow:0 4px 0 #111}
+.phone .pill{font-size:12px;padding:6px 11px}
+.phone .chip{font-size:12px;padding:6px 11px}
+.phone .sec{margin-top:6px}.phone .sec h2{font-size:18px}.phone .sec .hint{display:none}
+.phone .count{width:26px;height:26px;font-size:12px}
+.phone .stack{gap:10px}
+.phone .tiles{grid-template-columns:1fr 1fr;gap:10px}
+.phone .tiles .tile:nth-child(3){display:none}
+.phone .tile{min-height:92px;padding:12px 50px 14px 14px;border-radius:22px;box-shadow:0 4px 0 #111}
+.phone .tile h3{font-size:15px}.phone .tile p{font-size:12px}
+.phone .badge{width:38px;height:38px;right:8px;top:8px;border-width:2.5px}.phone .badge svg{width:20px;height:20px}
+.phone .card{padding:12px 14px;border-radius:22px;box-shadow:0 4px 0 #111}
+.phone .tcard{min-height:56px}
+.phone .tcard{gap:8px;padding:6px 8px;border-width:2.5px;box-shadow:0 4px 0 #111}
+.phone .tcard .av{width:34px!important;height:34px!important}
+.phone .tcard b{font-size:15px}.phone .tcard small{font-size:11px}
+.phone .tcard .pill{padding:5px 8px}
+.phone .tbg{border-width:2.5px;font-size:13px;padding:0 18px}
+.phone .sticker{font-size:9px;padding:5px 8px}
+.phone .ibtn{width:34px;height:34px}.phone .ibtn svg{width:18px;height:18px}
+.phone .chk{width:28px;height:28px}
+.phone .srow{padding:8px 10px;gap:8px;min-height:52px;border-radius:18px;box-shadow:0 3px 0 #111}
+.phone .srow b{font-size:15px}.phone .srow small{font-size:11px}
+.phone .srow .av{width:28px!important;height:28px!important}
+.phone .addbar{padding:4px 4px 4px 12px;gap:6px;border-width:2.5px}.phone .addbar input{font-size:14px}
+.phone .live{font-size:12px;padding:5px 8px 5px 5px}
+.phone .agenda{padding:8px 10px;gap:10px;border-radius:18px}.phone .agenda .tm{min-width:46px;font-size:12px}.phone .agenda b{font-size:14px}
+.phone .rbtn{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:11px}.phone .rbtn svg{width:24px;height:24px}
+.phone .rhead{width:150px;height:150px}
+.phone .rname{font-size:15px}
+.phone #coach{left:8px;right:8px;width:auto;top:8px;bottom:auto;padding:12px 14px}.phone #coach h4{font-size:15px}.phone #coach p{font-size:13px;margin-bottom:8px}
+.phone.touring #sheet{max-height:calc(100% - 230px)}
+.phone #toast{bottom:96px;font-size:13px;white-space:normal;max-width:360px}
+.phone #menu{width:250px}
+.phone #phone{top:8px;left:8px;right:8px;width:auto;transform:translateY(-140%)}
+.phone #phone.on{transform:none}
+.phone .ph-n{box-shadow:0 10px 30px rgba(0,0,0,.3);border:2px solid #111;background:#fff}
+.phone .daystrip{display:flex;gap:4px;justify-content:space-between}
+.phone .daystrip button{flex:1;border:2px solid #111;border-radius:14px;background:#fff;padding:5px 0;font:700 11px "DM Sans";display:grid;justify-items:center}
+.phone .daystrip button b{font:700 15px Unbounded}
+.phone .daystrip button.on{background:#111;color:var(--lime)}.phone .daystrip button.on b{color:#fff}
+.phone .looks .av{width:56px;height:56px}
+.phone .srow2 small{font-size:12px}
+.phone .tog{width:52px;height:30px}.phone .tog::after{width:20px;height:20px}.phone .tog.on::after{left:25px}
+.phone .tiles .card > .row:first-child{font-size:14px!important;gap:6px}.phone .tiles{grid-template-columns:1fr 1fr}.phone .tiles .card .chip{font-size:11px;padding:4px 8px}.phone .tiles .card .sticker{font-size:9px!important}.phone .tiles .card b{font-size:12px!important}
+
+.phone .up{flex-direction:column;gap:2px}.phone .up .sticker{font-size:9px!important;padding:4px 7px}.phone .up b{font-size:12px}
+.phone .tiles .card{padding:10px 12px}.phone .cz-top{top:-18px;margin-top:-18px;padding-top:14px;gap:12px}
+.phone .cz-prev{width:86px;height:128px;border-radius:22px}.phone .cz-prev svg{width:68px;height:112px}
+.phone .cz-head h3{font-size:17px}.phone .cz-head .hint{font-size:12px;margin-bottom:8px}
+.phone .cz-tools .pill{padding:6px 11px;font-size:12px}
+.phone .cz-opts{gap:10px;grid-template-columns:repeat(4,1fr)}.phone .cz-opts button{border-radius:16px;padding:6px}
+.phone .cz-sw{gap:10px;grid-template-columns:repeat(6,1fr)}.phone .cz-sw button{width:34px;height:34px}
+
+.phone #content{gap:14px}.phone #content>.sec{margin-top:4px}
+/* spacing pass: nothing touches */
+.phone .modesw{gap:6px}
+.phone .stack{gap:12px}
+.phone .addbar{gap:8px}
+.phone .daystrip{gap:6px}
+.phone .up{gap:6px}
+.phone .tile .row,.phone .tile [style*="flex-wrap"]{gap:8px!important}

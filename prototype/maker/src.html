@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Maker</title>
+<style>/*FONTS*/</style>
+<style>
+:root{--ink:#111;--cream:#FFF6E9;--coral:#FF7A59;--sky:#7FD8FF;--yellow:#FFE14D;--lilac:#C7B3FF;--lime:#D4F24A;--muted:#6B6B6B;--line:#E9DFCF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:#E9E1D4;color:var(--ink);font:16px/1.4 "DM Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #4A6CFF;outline-offset:2px}
+.app{max-width:1120px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:24px;align-items:start}
+h1{font:900 26px/1.1 Unbounded,sans-serif;margin:0}
+.panel{background:var(--cream);border:3px solid var(--ink);border-radius:28px;box-shadow:0 6px 0 var(--ink);padding:20px}
+.left{position:sticky;top:24px;display:grid;gap:16px}
+.stage{aspect-ratio:3/4;border:3px solid var(--ink);border-radius:24px;display:grid;place-items:center;overflow:hidden;box-shadow:0 5px 0 var(--ink)}
+.stage svg{height:92%;width:auto}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:9px 16px;font:700 14px "DM Sans";box-shadow:0 3px 0 var(--ink);white-space:nowrap}
+.pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.pill.lime{background:var(--lime)}.pill.big{padding:14px 20px;font:700 15px Unbounded,sans-serif;border-width:3px;box-shadow:0 5px 0 var(--ink)}
+.field{display:grid;gap:6px}.field span{font:700 13px "DM Sans"}
+.field input[type=text]{border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;font:500 15px "DM Sans";background:#fff}
+.check{display:flex;align-items:center;gap:8px;font:600 14px "DM Sans"}
+.check input{width:20px;height:20px;accent-color:#111}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
+.tabs button{border:2.5px solid var(--ink);border-radius:999px;background:#fff;padding:9px 6px;font:700 13px "DM Sans"}
+.tabs button.on{background:var(--ink);color:var(--lime)}
+.sec h2{font:700 15px "DM Sans";margin:0 0 12px}.sec h2 i{font-style:normal;font-weight:500;color:var(--muted);margin-left:6px}
+.sec+.sec{margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}
+.grid button{aspect-ratio:1;border:2.5px solid var(--ink);border-radius:20px;background:#fff;padding:8px;display:grid;place-items:center}
+.grid button svg{width:100%;height:100%}
+.grid button.on{background:var(--lime);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
+.grid .none{font:700 13px "DM Sans";color:var(--muted)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:12px;justify-items:center;align-items:center}
+.sw button{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);padding:0}
+.sw button.on{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--ink)}
+.sw label{width:42px;height:42px;border-radius:50%;border:2.5px dashed var(--ink);display:grid;place-items:center;position:relative;overflow:hidden;font:700 18px "DM Sans";background:#fff}
+.sw label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.credit{font:500 12px "DM Sans";color:var(--muted);margin:0}
+.credit a{color:inherit}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);visibility:hidden;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font:700 14px "DM Sans";transition:transform .3s,visibility 0s .3s;z-index:9}
+#toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .3s}
+@media (max-width:760px){.app{grid-template-columns:1fr;padding:14px}.left{position:static}.stage{aspect-ratio:4/3}.tabs{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(4,1fr);gap:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="left">
+  <div class="panel" style="display:grid;gap:16px">
+   <h1>Character maker</h1>
+   <div class="stage" id="stage"></div>
+   <div class="row"><button class="pill" id="rand">Surprise me</button><button class="pill" id="reset">Start over</button></div>
+   <label class="field"><span>Name (used for the file name)</span><input type="text" id="name" maxlength="30" value="my-character" autocomplete="off"></label>
+   <label class="check"><input type="checkbox" id="withBg" checked>Include background colour</label>
+   <div class="row"><button class="pill big lime" id="dlBody">Download SVG</button><button class="pill big" id="dlHead">Head only</button></div>
+   <p class="credit">Drawings from <a href="https://github.com/humation-labs/humation" target="_blank" rel="noopener">Humation</a>, MIT licence, © 2026 Humation contributors.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="pane"></div>
+ </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>/*PARTS*/</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const TABS=[['head','Hair & face'],['item','Extras'],['glasses','Glasses'],['body','Top'],['bottom','Bottoms'],['colours','Colours']];
+const VB={head:'2 -1 76 76',body:'8 46 68 80',bottom:'-4 86 92 106'};
+const SW={skin:['#F6E1CF','#F3D2BD','#F1D3BC','#E2B48F','#C99A77','#A8714F','#8D5B3E','#5E3A26'],
+ hair:['#1F1B18','#3B2A22','#6B3A2A','#7A4A2E','#C49A5A','#D9A441','#E8E0D0','#FF7A59','#C7B3FF','#7FD8FF'],
+ top:['#C9D8C2','#B8C7D9','#E9D3C4','#E8DDB8','#F2C6B4','#FF7A59','#FFE14D','#D4F24A','#C7B3FF','#7FD8FF','#FFFFFF','#3A3632'],
+ pants:['#5E6B5A','#4D5866','#8A6E5C','#6E6253','#3E4A5C','#3A3632','#7A5BD6','#2F7FA8','#C0563D','#E8DDB8'],
+ bg:['#DCE5D6','#DCE3EE','#F1DDD3','#EFE7CF','#F3DCCF','#E6E0F7','#EDF5CF','#FFD6C9','#D5F2FF','#FFF3B0','#ECE4FF','#FFFFFF']};
+const COLS=[['skin','Skin'],['hair','Hair'],['top','Top'],['pants','Bottoms'],['bg','Background']];
+const nice=n=>n==='none'?'None':n.replace(/-/g,' ');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const NONE=k=>HPO[k].find(id=>HP[id].n==='none')||HPO[k][0];
+const START=()=>({head:HPO.head[0],body:HPO.body[0],bottom:HPO.bottom[0],item:NONE('item'),glasses:NONE('glasses'),skin:'#F3D2BD',hair:'#3B2A22',top:'#C7B3FF',pants:'#3E4A5C',bg:'#FFF3B0'});
+const KEY='hm-maker-1';let F;try{F=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const valid=f=>f&&['head','body','bottom','item','glasses'].every(k=>HP[f[k]]&&HP[f[k]].s===k)&&COLS.every(([k])=>/^#[0-9a-f]{6}$/i.test(f[k]||''));
+if(!valid(F))F=START();
+let tab='head';
+const style=f=>`--hm-bottom:${f.pants};--hm-clothes:${f.top};--hm-hair:${f.hair};--hm-skin:${f.skin};--hm-stroke:#3A3632`;
+const headG=f=>HP[f.head].g+HP[f.item].g+HP[f.glasses].g;
+const bodyG=f=>HP[f.bottom].g+HP[f.body].g+headG(f);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(F))}catch(e){}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)}
+function drawStage(){$('#stage').style.background=F.bg;$('#stage').innerHTML=`<svg viewBox="-10 -12 100 208" style="${style(F)}" role="img" aria-label="Your character">${bodyG(F)}</svg>`;$('#pane').setAttribute('style',style(F))}
+function drawTabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-tab="${k}">${l}</button>`).join('')}
+function drawPane(){const p=$('#pane');
+  if(tab==='colours'){p.innerHTML=COLS.map(([k,l])=>`<section class="sec"><h2>${l}</h2><div class="sw" role="radiogroup" aria-label="${l}">${SW[k].map(c=>`<button data-col="${k}" data-v="${c}" style="background:${c}" aria-label="${l} ${c}"></button>`).join('')}<label title="Any colour" aria-label="Any ${l.toLowerCase()} colour">+<input type="color" data-free="${k}" value="${F[k]}"></label></div></section>`).join('')}
+  else{const l=TABS.find(t=>t[0]===tab)[1];p.innerHTML=`<section class="sec"><h2>${l}<i>${HPO[tab].length} options</i></h2><div class="grid" role="radiogroup" aria-label="${l}">${HPO[tab].map(id=>`<button data-part="${tab}" data-v="${id}" title="${nice(HP[id].n)}" aria-label="${l}: ${nice(HP[id].n)}">${HP[id].n==='none'?'<span class="none">None</span>':`<svg viewBox="${VB[tab]||'0 0 80 80'}">${HP[id].g}</svg>`}</button>`).join('')}</div></section>`;
+    if(tab==='item'||tab==='glasses')p.querySelectorAll('svg').forEach(v=>{try{const b=v.firstElementChild.getBBox();if(!b.width)return;const s=Math.max(b.width,b.height)*1.25;v.setAttribute('viewBox',`${b.x+b.width/2-s/2} ${b.y+b.height/2-s/2} ${s} ${s}`)}catch(_){}})}
+  sync()}
+function sync(){$('#pane').setAttribute('style',style(F));document.querySelectorAll('[data-part],[data-col]').forEach(b=>{const k=b.dataset.part||b.dataset.col,on=F[k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
+function update(){save();drawStage();sync()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;drawTabs();drawPane();return}
+  const b=e.target.closest('[data-part],[data-col]');if(b){F[b.dataset.part||b.dataset.col]=b.dataset.v;update()}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.free;if(k){F[k]=e.target.value.toUpperCase();update()}});
+$('#rand').onclick=()=>{['head','body','bottom','item','glasses'].forEach(k=>F[k]=pick(HPO[k]));COLS.forEach(([k])=>F[k]=pick(SW[k]));update()};
+$('#reset').onclick=()=>{F=START();update()};
+/* the file has every colour written in, so it opens in Figma, Illustrator or any browser */
+function fileSVG(head){const c={bottom:F.pants,clothes:F.top,hair:F.hair,skin:F.skin,stroke:'#3A3632'};const bg=$('#withBg').checked;
+  const g=(head?headG(F):bodyG(F)).replace(/var\(--hm-([a-z]+),\s*[^)]*\)/g,(m,k)=>c[k]||m);
+  return head?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -8 92 92" width="460" height="460">${bg?`<circle cx="40" cy="38" r="46" fill="${F.bg}"/>`:''}${g}</svg>`
+   :`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -12 100 208" width="400" height="832">${bg?`<rect x="-10" y="-12" width="100" height="208" rx="14" fill="${F.bg}"/>`:''}${g}</svg>`}
+let dl=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(n=>dl=n).catch(()=>{});
+async function download(head){const name=($('#name').value.trim().replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-+|-+$/g,'')||'character')+(head?'-head':'')+'.svg',svg=fileSVG(head);
+  if(dl){try{await dl.save({filename:name,data:svg});toast('Saved '+name)}catch(e){toast('Download cancelled')}return}
+  if(window.claude){toast('Downloads aren’t available in this view');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Saved '+name)}
+$('#dlBody').onclick=()=>download(false);$('#dlHead').onclick=()=>download(true);
+drawTabs();drawStage();drawPane();
+})();
+</script>
+</body>
+</html>
