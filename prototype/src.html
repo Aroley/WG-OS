@@ -70,6 +70,8 @@
 .ph-n .row{margin-top:10px;gap:6px}.ph-n .pill{padding:6px 10px;font-size:12px;box-shadow:0 2px 0 #111;gap:4px}.ph-n .pill svg{width:14px;height:14px}
 .shake{animation:shk .12s 6}
 @keyframes shk{25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
+#rst{position:fixed;right:12px;top:12px;z-index:9;font:700 13px "DM Sans",sans-serif;background:#fff;color:#111;border:2px solid #111;border-radius:999px;padding:7px 14px;box-shadow:0 3px 0 #111;cursor:pointer}
+#rst:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
 .looks{display:flex;gap:12px;flex-wrap:wrap}
 /* tour highlight */
 .tut-hl{position:relative;z-index:6;animation:tuthl 1.1s ease-in-out infinite}
@@ -156,6 +158,7 @@
   <div id="toast"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
   <div id="phone" aria-live="polite"></div>
 </div></div>
+<button id="rst" type="button" title="Back to the standard setup: original flatmates, tasks, list and calendar">↺ Reset to start</button>
 <p id="helpbar">Prototype · WG/Me switch top-left · drag a Mee onto a task, grocery or event to assign · wiggle a Mee wildly to poke · tap a Mee for its menu · swipe a task either way = done · delete inside the task.</p>
 <script>/*WGV*/</script>
 <script>/*CHARS*/</script>
@@ -489,6 +492,10 @@ function animateOut(id,fn){const r=document.querySelector(`.trow[data-id="${id}"
 function openSheet(html){dev.classList.add('sheeton');$('#sheet').innerHTML=html;$('#sheet').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#sheet').querySelector('input,button')?.focus(),300)}
 function closeAll(){dev.classList.remove('sheeton');$('#sheet').classList.remove('cz-on','at-end');$('#sheet').onscroll=null;if(cz&&cz.next){const n=cz.next;cz=null;setTimeout(n,300)}cz=null;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');closeRadial();$('#menu').style.display='none'}
 $('#scrim').addEventListener('click',closeAll);
+function resetAll(){S=seed();save();mode='wg';me=null;filter='all';personTab='Lena';addWho=null;buildChars();$('#phone').classList.remove('on');go('today');toast('Prototype reset to the start')}
+/* reset lives outside the device too: first tap arms it, second tap resets */
+{const b=document.getElementById('rst');let armed=0;b.addEventListener('click',()=>{if(Date.now()-armed<3000){armed=0;b.textContent='↺ Reset to start';resetAll()}else{armed=Date.now();b.textContent='Tap again to reset';setTimeout(()=>{if(Date.now()-armed>=2900)b.textContent='↺ Reset to start'},3000)}})}
+$('#radial').addEventListener('click',e=>{if(!e.target.closest('.rbtn'))closeAll()});
 addEventListener('keydown',e=>{lastAct=Date.now();if(e.key==='Escape')closeAll()});
 const segP=(name,sel,extra=[],excl)=>`<div class="seg" data-seg="${name}">${[...extra,...act().filter(p=>p!==excl)].map(p=>`<button type="button" class="${p===sel?'on':''}" data-v="${esc(p)}">${S.people[p]?av(p,28):''}${p==='communal'?'Communal':esc(p)}</button>`).join('')}</div>`;
 const segT=(name,opts,sel)=>`<div class="seg" data-seg="${name}">${opts.map(([v,l])=>`<button type="button" class="${v===sel?'on':''}" data-v="${v}">${l}</button>`).join('')}</div>`;
@@ -646,7 +653,7 @@ dev.addEventListener('click',e=>{
   else if(a==='ev-del'){const i=S.events.findIndex(x=>x.id===id);if(i<0){closeAll();return render(true)}const [ev]=S.events.splice(i,1);save();closeAll();emit('ev-del',{id});toast(`“${ev.title}” deleted`,()=>S.events.splice(i,0,ev));render(true)}
   else if(a==='tog'){const p=el.dataset.p,k=el.dataset.k;S.people[p][k]=!S.people[p][k];if(k==='away'&&S.people[p][k])S.people[p].until=S.people[p].until||'';save();render(true)}
   else if(a==='priv'){el.classList.toggle('on');const on=el.classList.contains('on');el.querySelector('.tog').classList.toggle('on',on);el.setAttribute('aria-pressed',on);const w=$('#sheet #whoRow');if(w)w.hidden=on}
-  else if(a==='reset'){S=seed();save();mode='wg';me=null;filter='all';personTab='Lena';buildChars();$('#phone').classList.remove('on');go('today');toast('Prototype reset to the start')}
+  else if(a==='reset')resetAll();
   else if(a==='add-member'){closeAll();setTimeout(memberForm,60)}
   else if(a==='tut-pick')whoSheet('Who gets the WG OS tour?','tut-for');
   else if(a==='tut-for'){closeAll();if(isMe())exitMe();if(S.tut){const o=T(S.tut.onboard);if(o&&!o.done)S.tasks=S.tasks.filter(x=>x.id!==S.tut.onboard)}go('today');startTut(el.dataset.p)}
@@ -743,20 +750,19 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const s=sc();
   const hold=S.tut&&[1,5].includes(S.tut.step)?S.tut.p:null;
   /* while the tour card covers the right of the room, everyone stays left of it so they can be grabbed */
   const maxX=Math.max(60,Math.min(530,tourOn()&&!PH?G.xInv(dev.querySelector('#coach').offsetLeft-92*s-12,view.name):530));
-  const aways=people().filter(q=>S.people[q].away&&visible(q)),minX=aways.length?40+aways.length*38:30;
+  const AW=84,aways=people().filter(q=>S.people[q].away&&visible(q)),minX=aways.length?20+aways.length*AW+30:30;/* away Mees line up at the left, one Mee-width apart */
   people().forEach(p=>{const c=C[p];if(!c)return;const isAway=S.people[p].away,away=isAway||p===hold||S.people[p].newbie;
    if(c.mode==='walk'){
-     if(isAway){c.tx=-10+aways.indexOf(p)*38;c.tdep=1;c.spd=30}/* off to the side, at the back */
+     if(isAway){c.tx=8+aways.indexOf(p)*AW;c.spd=30}/* off to the side */
      else if(away)c.tx=c.x;
      else if(c.x<minX&&c.tx<minX)c.tx=pickSpot(p,maxX,minX);
      if(c.x>maxX)c.tx=maxX;else if(c.tx>maxX)c.tx=maxX;
-     if(Math.abs(c.tx-c.x)<2){c.moving=false;c.pause-=dt;if(c.pause<=0&&!away){c.tx=pickSpot(p,maxX,minX);c.spd=Math.random()<.15?26+Math.random()*8:9+Math.random()*13;c.tdep=Math.random();c.pause=.3+Math.random()*2.6}}
-     else{c.moving=true;const dir=Math.sign(c.tx-c.x);c.face=dir;c.x+=dir*Math.min(Math.abs(c.tx-c.x),c.spd*dt);c.phase+=dt*4.2*(c.spd/18)}
-     c.dep+=(c.tdep-c.dep)*Math.min(1,dt*.8);
+     if(Math.abs(c.tx-c.x)<2){c.moving=false;if(isAway)c.face=1;/* waiting at the side, looking in at the others */c.pause-=dt;if(c.pause<=0&&!away){c.tx=pickSpot(p,maxX,minX);c.spd=Math.random()<.15?26+Math.random()*8:9+Math.random()*13;c.tdep=Math.random();c.pause=.3+Math.random()*2.6}}
+     else{c.moving=true;const dir=Math.sign(c.tx-c.x);c.face=dir;c.turnIn=isAway;c.x+=dir*Math.min(Math.abs(c.tx-c.x),c.spd*dt);c.phase+=dt*4.2*(c.spd/18)}
      const w=c.moving?Math.sin(c.phase):0, bob=c.moving?Math.abs(Math.cos(c.phase))*2:0;
      c.L.setAttribute('transform',`rotate(${w*13} 40 100)`);c.R.setAttribute('transform',`rotate(${-w*13} 40 100)`);
      c.swing.setAttribute('transform',`translate(0 ${-bob}) rotate(${c.moving?-2:0} 40 150)`);c.head.setAttribute('transform',`translate(0 ${-bob})`);
-     const k=1-.14*c.dep;c.el.style.left=xPos(c.x)+'px';c.el.style.top=(floorTop()-c.dep*G.depth*s)+'px';c.el.style.transform=`scale(${s*k}) scaleX(${-c.face})`;c.el.style.zIndex=10+Math.round((1-c.dep)*10);
+     c.el.style.left=xPos(c.x)+'px';c.el.style.top=floorTop()+'px';c.el.style.transform=`scale(${s}) scaleX(${-c.face})`;c.el.style.zIndex='';
    } else if(c.mode==='drag'){
      const acc=c.vx; c.av+=(-c.ang*55 - c.av*5 + acc*38)*dt; c.ang+=c.av*dt; c.ang=Math.max(-70,Math.min(70,c.ang)); c.vx*=.85;
      c.hs+=((c.poke?1.45:1.3)-c.hs)*Math.min(1,dt*14);
@@ -767,7 +773,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const s=sc();
    }
    const tg=c.tag,show=S.people[p].away&&visible(p);tg.style.display=show?'block':'none';
    if(show){tg.textContent=`Away${S.people[p].until?' till '+S.people[p].until:''}`;const Lf=parseFloat(c.el.style.left)||0,Tp=parseFloat(c.el.style.top)||0,ss=c.mode==='drag'?1:s;
-     tg.style.left=Math.max(Lf+46,tg.offsetWidth/2+8)+'px';/* keep the tag on screen when the Mee waits at the edge */tg.style.top=(c.mode==='drag'?Tp-40:Tp+200*(1-ss)-30*ss)+'px';tg.style.transform=`translateX(-50%) rotate(-4deg) scale(${ss<1?.8:1})`}
+     tg.style.left=Math.max(Lf+46,tg.offsetWidth/2+6)+'px';/* centred on the Mee, kept on screen; neighbours' tags alternate height */tg.style.top=(c.mode==='drag'?Tp-40:Tp+200*(1-ss)-30*ss-(aways.indexOf(p)%2)*26*Math.max(ss,.6))+'px';tg.style.transform=`translateX(-50%) rotate(-4deg) scale(${ss<1?.8:1})`}
   });requestAnimationFrame(loop)}
 /* drag, tap, wiggle-to-poke */
 let hot=null;
@@ -787,7 +793,7 @@ function bindChar(p){const c=C[p];let start=null;
     if(poked){setTimeout(()=>pokeSheet(p),120)}else if(h){const[k,id]=h.dataset.drop.split(':');assign(k,id,p)}
     c.mode='return';c.el.style.transition='left .55s cubic-bezier(.3,1.3,.5,1),top .55s cubic-bezier(.3,1.3,.5,1),transform .3s';
     if(d.y<roomH()&&!h&&!poked){c.x=c.tx=Math.max(20,Math.min(540,G.xInv(d.x-46,view.name)))}
-    c.el.style.left=xPos(c.x)+'px';c.el.style.top=(floorTop()-c.dep*G.depth*sc())+'px';c.el.style.transform=`scale(${sc()*(1-.14*c.dep)}) scaleX(${-c.face})`;
+    c.el.style.left=xPos(c.x)+'px';c.el.style.top=floorTop()+'px';c.el.style.transform=`scale(${sc()}) scaleX(${-c.face})`;
     c.swing.setAttribute('transform','');c.head.setAttribute('transform','');
     setTimeout(()=>{c.mode='walk';c.pause=.5;c.el.style.transition='';if(!people().some(q=>C[q]&&C[q].mode!=='walk'))$('#chars').classList.remove('lift')},560)};
   c.el.addEventListener('pointerup',end);c.el.addEventListener('pointercancel',end);
