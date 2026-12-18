@@ -73,7 +73,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .srow{display:flex;align-items:center;gap:14px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);padding:10px 14px 10px 16px;min-height:66px}
 .srow .tt{flex:1}.srow b{font:700 17px "DM Sans";display:block}.srow small{font:500 13px "DM Sans";color:var(--muted)}
 .srow.bought{background:transparent;box-shadow:none;border-color:var(--muted)}.srow.bought b{text-decoration:line-through;color:var(--muted)}
-.addbar{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 7px 7px 18px}
+.addbar{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 7px 7px 22px}
 .addbar input{flex:1;border:0;font:500 16px "DM Sans";background:transparent;outline:none;padding:8px 0}
 .live{display:flex;align-items:center;gap:10px;background:var(--lilac);border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);padding:7px 10px 7px 7px;font:700 14px "DM Sans"}
 /* calendar */

@@ -88,7 +88,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .srow{display:flex;align-items:center;gap:14px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);padding:10px 14px 10px 16px;min-height:66px}
 .srow .tt{flex:1}.srow b{font:700 17px "DM Sans";display:block}.srow small{font:500 13px "DM Sans";color:var(--muted)}
 .srow.bought{background:transparent;box-shadow:none;border-color:var(--muted)}.srow.bought b{text-decoration:line-through;color:var(--muted)}
-.addbar{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 7px 7px 18px}
+.addbar{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 7px 7px 22px}
 .addbar input{flex:1;border:0;font:500 16px "DM Sans";background:transparent;outline:none;padding:8px 0}
 .live{display:flex;align-items:center;gap:10px;background:var(--lilac);border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);padding:7px 10px 7px 7px;font:700 14px "DM Sans"}
 /* calendar */
@@ -281,6 +281,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .phone #nav{gap:4px}
 .phone #nav button:not(.plus){flex:1 1 0;min-width:0;padding:7px 4px}
 
+.phone .addgo{width:34px;height:34px;border-width:2px}.phone .addgo svg{width:18px;height:18px}.phone .addbar{padding-left:16px}
+/* phone add bar: field and + on the first line, Communal / My list (or Private / On shared list) below */
+.phone .addbar{flex-wrap:wrap;row-gap:8px;border-radius:24px;padding:6px 6px 8px 16px}
+.phone .addbar input{flex:1 1 calc(100% - 50px)}
+.phone .addbar .chip{flex:none}
+
 [hidden]{display:none!important}
 .touring #sheet{max-height:calc(100% - 260px)}
 .touring .sun{opacity:0}
@@ -344,6 +350,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .forwho{display:flex;align-items:center;gap:6px;margin-top:4px;padding:2px 10px 2px 2px;border:1.5px solid var(--ink);border-radius:999px;background:var(--sky-s);font:700 12px "DM Sans";width:max-content;max-width:100%}
 .forwho .av{border:1px solid var(--ink)}
 #radial.on{z-index:85}
+.addgo{flex:none;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);background:var(--lime);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.addgo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.addbar.need{animation:shake .35s}
 .looks{display:flex;gap:12px;flex-wrap:wrap}
 /* tour highlight */
 .tut-hl{animation:tuthl 1s ease-in-out infinite}
@@ -630,7 +639,7 @@ function vTask(){
 }
 function vShop(){
   if(isMe()){const mine=S.shop.filter(s=>s.scope===me&&!s.bought),buying=S.shop.filter(s=>s.buyer===me&&!s.bought&&s.scope!==me),bought=S.shop.filter(s=>s.scope===me&&s.bought);
-    return `<form class="addbar" data-act="s-add">${sic('plus',22,'#6B6B6B')}<input id="newItem" placeholder="Add to my list…" aria-label="New item" autocomplete="off"><button type="button" class="chip ${mePriv?'on':''}" data-act="me-priv" data-v="1">${sic('lock',16,mePriv?'#fff':'#111')}Private</button><button type="button" class="chip ${!mePriv?'on':''}" data-act="me-priv" data-v="0">On shared list</button></form>
+    return `<form class="addbar" data-act="s-add"><input id="newItem" placeholder="Add to my list…" aria-label="New item" autocomplete="off" enterkeyhint="done"><button class="addgo" aria-label="Add item" title="Add item">${ic('plus','#111',2.6)}</button><button type="button" class="chip ${mePriv?'on':''}" data-act="me-priv" data-v="1">${sic('lock',16,mePriv?'#fff':'#111')}Private</button><button type="button" class="chip ${!mePriv?'on':''}" data-act="me-priv" data-v="0">On shared list</button></form>
     ${tripCard()}
     ${buying.length?`<button class="live" style="width:100%;text-align:left" data-act="nav" data-v="shopping">${sic('shopping',20)}You’re buying ${buying.length} for the WG: ${esc(buying.map(s=>s.item).join(', '))}</button>`:''}
     ${sec('My list',mine.length,'var(--lilac)','')}<div class="stack">${mine.map(shopRow).join('')||'<div class="empty">Your list is empty.</div>'}</div>
@@ -640,7 +649,7 @@ function vShop(){
   const list=pub.filter(s=>shopFilter==='all'||(shopFilter==='shared'?s.scope==='communal':s.scope===shopFilter)).sort((x,y)=>(x.scope==='communal'?0:1)-(y.scope==='communal'?0:1));
   const withPersonal=act().filter(p=>pub.some(s=>s.scope===p));
   return `${tripCard()}
-  <form class="addbar" data-act="s-add" data-drop="addbar:x">${sic('plus',22,'#6B6B6B')}<input id="newItem" placeholder="Add an item…" aria-label="New item" autocomplete="off"><button type="button" class="chip ${shopScope==='communal'?'on':''}" data-act="s-scope" data-v="communal">Communal</button><button type="button" class="chip ${shopScope!=='communal'?'on':''}" data-act="s-scope" data-v="me">${PH?'My list':'Personal'}</button>${PH?'':`<button type="button" class="whobtn ${addWho?'set':''}" data-act="aw-pick" aria-haspopup="menu" aria-label="Who is adding: ${addWho?esc(addWho):'not picked'}">${addWho?av(addWho,30):`<span class="whoq">${sic('user',18)}</span>`}<span>${addWho?esc(addWho):'Who?'}</span><span class="caret" aria-hidden="true">▾</span></button>`}</form>
+  <form class="addbar" data-act="s-add" data-drop="addbar:x"><input id="newItem" placeholder="Add an item…" aria-label="New item" autocomplete="off" enterkeyhint="done"><button class="addgo" aria-label="Add item" title="Add item">${ic('plus','#111',2.6)}</button><button type="button" class="chip ${shopScope==='communal'?'on':''}" data-act="s-scope" data-v="communal">Communal</button><button type="button" class="chip ${shopScope!=='communal'?'on':''}" data-act="s-scope" data-v="me">${PH?'My list':'Personal'}</button>${PH?'':`<button type="button" class="whobtn ${addWho?'set':''}" data-act="aw-pick" aria-haspopup="menu" aria-label="Who is adding: ${addWho?esc(addWho):'not picked'}">${addWho?av(addWho,30):`<span class="whoq">${sic('user',18)}</span>`}<span>${addWho?esc(addWho):'Who?'}</span><span class="caret" aria-hidden="true">▾</span></button>`}</form>
   ${sec('Shopping list',pub.length,'var(--lilac)','')}
   <div class="row" style="flex-wrap:wrap"><button class="chip ${shopFilter==='all'?'on':''}" data-act="s-filter" data-v="all">All · ${pub.length}</button><button class="chip ${shopFilter==='shared'?'on':''}" data-act="s-filter" data-v="shared">Shared · ${pub.filter(s=>s.scope==='communal').length}</button>${withPersonal.map(p=>`<button class="chip ${shopFilter===p?'on':''}" style="padding:4px 14px 4px 4px" data-act="s-filter" data-v="${esc(p)}">${av(p,26)}${esc(p)} · ${pub.filter(s=>s.scope===p).length}</button>`).join('')}</div>
   <div class="stack">${list.map(shopRow).join('')||'<div class="empty">Nothing to buy here.</div>'}</div>
@@ -997,7 +1006,7 @@ dev.addEventListener('click',e=>{
   else if(a==='ph-close')$('#phone').classList.remove('on');
 });
 dev.addEventListener('submit',e=>{e.preventDefault();const f=e.target,a=f.dataset.act,d=new FormData(f);
-  if(a==='s-add'){const v=$('#newItem').value.trim();if(!v)return;const w=isMe()?null:whoNow();if(w){addShop({id:uid(),item:v,amt:'',scope:shopScope==='communal'?'communal':w,by:w,buyer:null,bought:false});return}if(!isMe()){qaItem={v,scope:shopScope==='communal'?'communal':null};popAt($('#newItem'),`<div style="padding:8px 10px;font:700 13px 'DM Sans'">Who’s adding ${esc(v)}?</div>${act().map(p=>`<button data-act="qa-by" data-p="${esc(p)}">${av(p,28)}${esc(p)}</button>`).join('')}<button data-act="qa-cancel">${ic('close')}Cancel</button>`);return}addShop({id:uid(),item:v,amt:'',scope:me,by:me,buyer:null,bought:false,private:mePriv})}
+  if(a==='s-add'){const v=$('#newItem').value.trim();if(!v){const i=$('#newItem');i.focus();i.closest('.addbar').classList.remove('need');i.offsetWidth;i.closest('.addbar').classList.add('need');return}const w=isMe()?null:whoNow();if(w){addShop({id:uid(),item:v,amt:'',scope:shopScope==='communal'?'communal':w,by:w,buyer:null,bought:false});return}if(!isMe()){qaItem={v,scope:shopScope==='communal'?'communal':null};popAt(document.querySelector('.addgo')||$('#newItem'),`<div style="padding:8px 10px;font:700 13px 'DM Sans'">Who’s adding ${esc(v)}?</div>${act().map(p=>`<button data-act="qa-by" data-p="${esc(p)}">${av(p,28)}${esc(p)}</button>`).join('')}<button data-act="qa-cancel">${ic('close')}Cancel</button>`);return}addShop({id:uid(),item:v,amt:'',scope:me,by:me,buyer:null,bought:false,private:mePriv})}
   if(a==='task-save'){const id=f.dataset.id;const pv=isPriv();const by=isMe()?null:needBy();if(!isMe()&&!by)return;const data={title:d.get('title').trim(),desc:d.get('desc').trim(),who:isMe()?(f.dataset.id?T(f.dataset.id).who:me):segVal('who'),prio:segVal('prio'),when:segVal('when'),time:d.get('time').trim(),private:pv,steps:d.get('steps').split('\n').map(s=>s.trim()).filter(Boolean).map(t=>({t,d:false}))};
     if(id){const t=T(id);const old=t.steps;Object.assign(t,data);if(by)t.from=by;t.steps=data.steps.map(s=>({t:s.t,d:!!old.find(o=>o.t===s.t&&o.d)}));toast('Task updated')}else{const nid=uid();S.tasks.unshift({id:nid,from:isMe()?me:by,done:false,...data});emit('task-new',{id:nid,who:data.who});toast(pv?'Private task added':`Task added for ${data.who}`)}
     save();closeAll();render(true)}
