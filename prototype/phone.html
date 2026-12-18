@@ -517,7 +517,11 @@ const isMe=()=>mode==='me'&&me;
 const WGN=()=>(S&&S.wg)||'The Cave Dwellers';
 /* ---------- scale ---------- */
 let scale=1;
-const fit=()=>{scale=Math.min(1,(innerHeight-30)/(G.H+20),(innerWidth-20)/(G.W+20));dev.style.transform=`translate(-50%,-50%) scale(${scale})`};
+/* the device fits below a 56px strip that holds the cross-link and reset buttons, so they never overlap it */
+const BAR=56,EDGE=12;
+const fit=()=>{const availH=innerHeight-BAR-EDGE;scale=Math.min(1,(availH-24)/(G.H+20),(innerWidth-2*EDGE-24)/(G.W+20));
+  dev.style.top=(BAR+availH/2)+'px';dev.style.transform=`translate(-50%,-50%) scale(${scale})`;
+  const hb=document.getElementById('helpbar');if(hb){const side=(innerWidth-(G.W+20)*scale)/2;hb.style.visibility=side>=hb.offsetWidth+24?'visible':'hidden'}};
 addEventListener('resize',fit);fit();
 const toDev=e=>{const r=dev.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}};
 /* ---------- chrome ---------- */
