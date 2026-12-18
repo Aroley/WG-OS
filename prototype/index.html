@@ -154,6 +154,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 .grid::-webkit-scrollbar{display:none}
 #menu .tt{flex:1;text-align:left}#menu .tt b{display:block;font:700 15px "DM Sans"}#menu .tt small{display:block;font:500 12px "DM Sans";color:var(--muted)}
+/* home cards (Shopping, Coming up): content starts at the top, whatever the card height */
+.tiles>button.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 
 
 [hidden]{display:none!important}

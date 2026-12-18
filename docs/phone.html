@@ -154,6 +154,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 .grid::-webkit-scrollbar{display:none}
 #menu .tt{flex:1;text-align:left}#menu .tt b{display:block;font:700 15px "DM Sans"}#menu .tt small{display:block;font:500 12px "DM Sans";color:var(--muted)}
+/* home cards (Shopping, Coming up): content starts at the top, whatever the card height */
+.tiles>button.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 
 #phoneHdr,#phoneBar{display:none}
 .phone{width:393px!important;height:852px!important;border-radius:48px!important;box-shadow:0 0 0 9px #2E2B28,0 30px 60px rgba(0,0,0,.25)!important}
