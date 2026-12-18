@@ -543,8 +543,8 @@ function eventForm(ev={},who){const pv=ev.id?!!ev.private:isMe();openSheet(`<h3>
  ${isMe()?'':`<div class="f" id="whoRow"><span>Who’s in</span><div class="seg" data-multi="ppl">${act().map(p=>`<button type="button" class="${(ev.ppl||(who?[who]:[])).includes(p)?'on':''}" data-v="${esc(p)}">${av(p,28)}${esc(p)}</button>`).join('')}</div></div>`}
  <div class="row"><button type="button" class="pill big" data-act="close">Cancel</button>${ev.id?`<button type="button" class="pill big coral" data-act="ev-del" data-id="${ev.id}">${ic('trash')}Delete</button>`:''}<span class="sp"></span><button class="pill big lime">${ic('check')}Save</button></div></form>`)}
 function memberForm(){
-  openSheet(`<h3>New flatmate</h3><form data-act="member-save"><label class="f bigname"><span>What’s their name?</span><input name="name" required maxlength="14" placeholder="Name" autocomplete="off" enterkeyhint="next"></label>
-  <div class="row"><button type="button" class="pill big" data-act="close">Cancel</button><span class="sp"></span><button class="pill big lime">Create their Mee ${ic('back').replace('<svg','<svg style="transform:scaleX(-1)"')}</button></div></form>`)}
+  openSheet(`<h3>New flatmate</h3><form data-act="member-save"><label class="f bigname"><span>What’s your name?</span><input name="name" required maxlength="14" placeholder="Name" autocomplete="off" enterkeyhint="next"></label>
+  <div class="row"><button type="button" class="pill big" data-act="close">Cancel</button><span class="sp"></span><button class="pill big lime">Create your Mee ${ic('back').replace('<svg','<svg style="transform:scaleX(-1)"')}</button></div></form>`)}
 const hm=v=>{const[a,b]=v.split(':').map(Number);return a+(b||0)/60};
 /* ---------- tutorial ---------- */
 /* WG OS intro tour: works only with entries it creates itself (the onboarding task, one calendar entry, one shopping item) */
