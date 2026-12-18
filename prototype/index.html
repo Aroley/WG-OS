@@ -195,9 +195,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #coach h4{font:900 19px/1.15 Unbounded;margin:6px 0 6px}
 #coach p{margin:0 0 12px;font:500 15px/1.4 "DM Sans"}
 #coach .dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#coach .dots i{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--ink);flex:none}#coach .dots i.on{background:var(--ink)}#coach .dots i.now{width:14px;height:14px;background:var(--coral);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
-.ch.glow svg{filter:drop-shadow(0 0 0 #111) drop-shadow(0 0 10px #D4F24A) drop-shadow(0 0 4px #D4F24A)}
-.ch.glow::after{content:"";position:absolute;left:50%;top:-30px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:20px solid var(--ink);transform:translateX(-50%);animation:bob .7s infinite alternate}
-@keyframes bob{to{transform:translate(-50%,-8px)}}
+.ch.glow svg{animation:meeglow 1s ease-in-out infinite}
+@keyframes meeglow{0%,100%{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #FF2E93) drop-shadow(0 0 2px #FF2E93)}50%{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 16px #FF2E93) drop-shadow(0 0 6px #FF2E93)}}
 #phone{position:absolute;top:14px;right:14px;width:330px;z-index:80;transform:translateY(-130%);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
 #phone.on{transform:none}
 #phone .cap{font:700 13px "DM Sans";background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;display:inline-block;margin:0 0 6px 10px;transform:rotate(-2deg)}
@@ -221,11 +220,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .trip .ppl{display:flex}.trip .ppl .av{margin-left:-8px;border:1.5px solid var(--ink)}.trip .ppl .av:first-child{margin-left:0}
 .forwho{display:flex;align-items:center;gap:6px;margin-top:4px;padding:2px 10px 2px 2px;border:1.5px solid var(--ink);border-radius:999px;background:var(--sky-s);font:700 12px "DM Sans";width:max-content;max-width:100%}
 .forwho .av{border:1px solid var(--ink)}
+#radial.on{z-index:85}
 .looks{display:flex;gap:12px;flex-wrap:wrap}
 /* tour highlight */
-.tut-hl{position:relative;z-index:6;animation:tuthl 1.1s ease-in-out infinite}
-@keyframes tuthl{0%,100%{box-shadow:0 0 0 4px var(--lime),0 0 0 7px var(--ink)}50%{box-shadow:0 0 0 8px var(--lime),0 0 0 11px var(--ink)}}
-#nav button.tut-hl{background:var(--lime)!important;color:var(--ink)!important;border-radius:22px}
+.tut-hl{animation:tuthl 1s ease-in-out infinite}
+@keyframes tuthl{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 7px #FF2E93,0 0 0 9px var(--ink)}50%{box-shadow:0 0 0 3px #fff,0 0 0 11px #FF2E93,0 0 0 13px var(--ink)}}
+#nav button.tut-hl,#phoneHdr button.tut-hl{background:#fff!important;color:var(--ink)!important;border-radius:22px}#nav button.tut-hl svg *{stroke:var(--ink)!important}
 #ghost{position:absolute;width:92px;height:200px;z-index:50;pointer-events:none;transform-origin:0 0}#ghost svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px #fff)}
 /* shopping add bar */
 .whobtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:3px 12px 3px 3px;font:700 14px "DM Sans";flex:none;white-space:nowrap}
@@ -700,41 +700,52 @@ const hm=v=>{const[a,b]=v.split(':').map(Number);return a+(b||0)/60};
 const TO=()=>S.tut;
 const STEPS=[
  (p)=>[`Welcome to WG OS, ${p}!`,`WG OS is how ${esc(WGN())} share chores, shopping and plans. We added the task “Do the onboarding” for you. Work through these steps and tick it off at the end.`,[['tut-next','Let’s start','lime']]],
- (p)=>[`Meet your Mee`,`Every flatmate has a Mee living up in the room. Yours is the one with the arrow. Tap your Mee to open your quick menu.`,[]],
- (p)=>[`Book the washing machine`,`In your menu pick “Calendar entry” (or tap a free slot in the Calendar), choose Laundry and save.`,[['tut-go','Open Calendar','','calendar']]],
+ (p)=>[`Meet your Mee`,`Every flatmate has a Mee living in the room at the top of the screen. Yours is glowing pink. Tap it once to open your quick menu.`,[]],
+ (p)=>[`Book the washing machine`,`Tap your glowing Mee again and pick “Calendar entry”. Choose Laundry, then save.`,[['tut-go','Open Calendar','','calendar']]],
  (p,t)=>[`…and cancel it again`,`Plans change. Tap your entry “${t.ev}” in the Calendar and delete it.`,[['tut-go','Open Calendar','','calendar']]],
- (p)=>[`Hand a task to someone`,`Drag another flatmate’s Mee onto “Do the onboarding” (or tap ⋯ → Reassign). That’s how chores get shared.`,[['tut-go','Open Tasks','','tasks']]],
- (p)=>[`Take it back`,`Now drag your own Mee onto “Do the onboarding”. It’s yours again.`,[['tut-go','Open Tasks','','tasks']]],
- (p)=>[`Say hi with a poke`,`Grab another flatmate’s Mee, wiggle it wildly and let go. Send a short hello or a reminder.`,[['tut-go','Show me the room','','today']]],
- (p)=>[`Add something to buy`,`Type an item into “Add an item…” on the Shopping list, press enter and pick yourself.`,[['tut-go','Open Shopping','','shopping']]],
+ (p,t)=>[`Hand a task to someone`,`Press and hold ${t.other}’s Mee (glowing pink, up in the room) and drag it onto “Do the onboarding”. Or tap ⋯ → Reassign.`,[['tut-go','Open Tasks','','tasks']]],
+ (p)=>[`Take it back`,`Now press and hold your own glowing Mee and drag it onto “Do the onboarding”. It’s yours again.`,[['tut-go','Open Tasks','','tasks']]],
+ (p,t)=>[`Say hi with a poke`,`Grab ${t.other}’s glowing Mee, shake it left and right a few times and let go. Then send a short hello.`,[['tut-go','Show me the room','','today']]],
+ (p)=>[`Add something to buy`,`On the Shopping list, pick yourself as the one adding, type an item and press enter.`,[['tut-go','Open Shopping','','shopping']]],
  (p,t)=>[`…and delete it again`,`Tap the bin next to “${t.item}”.`,[['tut-go','Open Shopping','','shopping']]],
  (p)=>[`Finish the onboarding`,`Swipe “Do the onboarding” left or right to mark it done.`,[['tut-go','Open Tasks','','tasks']]],
  (p)=>[`That’s WG OS!`,`One more thing: in the WG OS app on your phone, switch to “Me” for your private tasks, list and calendar.`,[['tut-end','Got it','lime']]]];
 function startTut(p){const id='onb-'+uid();S.tasks.unshift({id,title:'Do the onboarding',desc:'Go through the WG OS tour on the kitchen screen.',who:p,from:'WG OS',prio:'soon',when:'today',time:'',done:false,steps:[]});S.tut={p,step:0,onboard:id};save();render(true)}
 const tourOn=()=>{const t=TO();return !!t&&!!S.people[t.p]&&!S.people[t.p].left&&(!PH||t.p===owner)};
-function drawCoach(){const c=$('#coach');document.querySelectorAll('.ch.glow').forEach(x=>x.classList.remove('glow'));dev.classList.toggle('touring',tourOn());
+function drawCoach(){const c=$('#coach');dev.classList.toggle('touring',tourOn());
   if(!tourOn()){c.classList.remove('on');return}
-  const t=TO();const [h,b,btns]=STEPS[t.step](esc(t.p),{ev:esc(t.evTitle||'your entry'),item:esc(t.itemName||'it')});
+  const t=TO();const [h,b,btns]=STEPS[t.step](esc(t.p),{ev:esc(t.evTitle||'your entry'),item:esc(t.itemName||'it'),other:esc(tutOther(t)||'a flatmate')});
   c.innerHTML=`<div class="row">${av(t.p,36)}<span class="hint">WG OS tour · step ${t.step+1} of ${STEPS.length}</span></div><h4>${h}</h4><p>${b}</p><div class="row"><div class="dots">${STEPS.map((_,i)=>`<i class="${i<t.step?'on':i===t.step?'now':''}"></i>`).join('')}</div><span class="sp"></span>${btns.map(([a,l,cl,v])=>`<button class="pill ${cl}" data-act="${a}" ${v?`data-v="${v}"`:''}>${l}</button>`).join('')}</div>`;
-  c.classList.add('on'); if([1,5].includes(t.step)&&C[t.p])C[t.p].el.classList.add('glow');
+  c.classList.add('on');
   if(PH)dev.style.setProperty('--coachH',c.offsetHeight+'px');
-  const q=t.step===4?tutOther(t):null;if(q&&C[q])C[q].el.classList.add('glow');
   tutHL()}
 /* where each step happens; the nav button lights up until you are on the right page, then the thing to use lights up */
 const tutOther=t=>act().find(x=>x!==t.p&&!S.people[x].away&&visible(x))||act().find(x=>x!==t.p);
-function tutTarget(t){const row=`.trow[data-id="${t.onboard}"] .tcard`;
-  return [null,null,{v:'calendar',sel:PH?'[data-act=calview]':'#fab'},{v:'calendar',sel:`[data-act=ev][data-id="${t.evId}"]`},{v:'tasks',sel:row},{v:'tasks',sel:row},null,{v:'shopping',sel:'.addbar'},{v:'shopping',sel:`[data-act=s-del][data-id="${t.shopId}"]`},{v:'tasks',sel:row},null][t.step]}
-let hlStep=-1;
-function tutHL(){document.querySelectorAll('.tut-hl').forEach(x=>x.classList.remove('tut-hl'));ghostOff();if(!tourOn())return;const t=TO(),g=tutTarget(t);if(!g)return;
-  const on=view.name===g.v;
-  if(!on){document.querySelectorAll(`#nav [data-v="${g.v}"],#phoneHdr [data-v="${g.v}"],#coach [data-act=tut-go]`).forEach(x=>x.classList.add('tut-hl'));return}
-  const el=document.querySelector(g.sel==='#fab'?'#fab':'#content '+g.sel);if(!el)return;el.classList.add('tut-hl');
-  if(hlStep!==t.step){hlStep=t.step;setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),150)}
-  if(t.step===4||t.step===5)setTimeout(ghostOn,700)}
+/* the guide lights up exactly one thing at a time (never inside the tour card) and moves on with every click */
+function tutWant(){const W={E:[],M:[]};if(!tourOn())return W;const t=TO(),s=t.step,p=t.p,q=tutOther(t),Q=x=>document.querySelector(x);
+  const rad=$('#radial').classList.contains('on'),sh=Q('#sheet.on'),mn=$('#menu').style.display==='block',free=!sh&&!mn&&!rad,on=v=>view.name===v;
+  const nav=v=>Q(`#nav [data-v="${v}"],#phoneHdr [data-v="${v}"]`),row=()=>Q(`#content .trow[data-id="${t.onboard}"] .tcard`);
+  let E=null,M=null;
+  if(s===1){if(!rad)M=p}
+  else if(s===2){if(rad)E=Q('.rbtn[data-act=r-ev]');else if(sh&&Q('#sheet form[data-act=ev-save]')){const ti=Q('#sheet input[name=title]');E=segVal('type')!=='laundry'?Q('#sheet [data-seg=type] [data-v=laundry]'):ti&&!ti.value.trim()?ti:Q('#sheet [data-seg=by]')&&segVal('by')!==p?Q(`#sheet [data-seg=by] [data-v="${p}"]`):Q('#sheet form[data-act=ev-save] button.lime')}else if(free)M=p}
+  else if(s===3){if(sh&&Q('#sheet [data-act=ev-del]'))E=Q('#sheet [data-act=ev-del]');else if(free)E=on('calendar')?Q(`#content [data-act=ev][data-id="${t.evId}"]`):nav('calendar')}
+  else if(s===4||s===5){const w=s===4?q:p;if(mn&&Q('#menu [data-act=m-assign]'))E=Q('#menu [data-act=m-assign]');else if(mn)E=Q(`#menu [data-p="${w}"]`);else if(free){if(on('tasks')){E=row();M=w}else E=nav('tasks')}}
+  else if(s===6){if(rad)E=Q('.rbtn[data-act=r-poke]');else if(sh&&Q('#sheet form[data-act=poke-send]'))E=segVal('from')?Q('#sheet form[data-act=poke-send] button.lime'):Q(`#sheet [data-seg=from] [data-v="${p}"]`);else if(free)M=q}
+  else if(s===7){if(mn)E=Q(`#menu [data-act=aw-set][data-p="${p}"],#menu [data-act=qa-by][data-p="${p}"]`);else if(free)E=!on('shopping')?nav('shopping'):!PH&&addWho!==p?Q('#content .whobtn'):Q('#content .addbar')}
+  else if(s===8){if(free)E=on('shopping')?Q(`#content [data-act=s-del][data-id="${t.shopId}"]`):nav('shopping')}
+  else if(s===9){if(free)E=on('tasks')?row():nav('tasks')}
+  if(E)W.E=[E];if(M&&C[M])W.M=[M];return W}
+let hlLast=null;
+function tutHL(){const W=tutWant();
+  document.querySelectorAll('.tut-hl').forEach(x=>{if(!W.E.includes(x))x.classList.remove('tut-hl')});
+  W.E.forEach(x=>{x.classList.add('tut-hl');if(x!==hlLast&&x.closest('#content')){const r=x.getBoundingClientRect(),c=$('#content').getBoundingClientRect();if(r.top<c.top+20||r.bottom>c.bottom-120)x.scrollIntoView({block:'center',behavior:'smooth'})}});hlLast=W.E[0]||null;
+  people().forEach(p=>C[p]&&C[p].el.classList.toggle('glow',W.M.includes(p)));
+  const t=TO();if(tourOn()&&(t.step===4||t.step===5)&&view.name==='tasks'&&W.M.length&&!$('#sheet.on')&&$('#menu').style.display!=='block'){if(!$('#ghost'))ghostOn()}else ghostOff()}
+setInterval(tutHL,300);
 /* a see-through copy of the flatmate floats from the room to the task, showing the drag */
 let ghostA=null;
 function ghostOff(){if(ghostA){ghostA.cancel();ghostA=null}$('#ghost')?.remove()}
-function ghostOn(){ghostOff();if(!tourOn())return;const t=TO();if(view.name!=='tasks'||![4,5].includes(t.step))return;if(people().some(q=>C[q]&&C[q].mode!=='walk'))return;
+function ghostOn(){if(!tourOn())return;const t=TO();if(view.name!=='tasks'||![4,5].includes(t.step))return;if(people().some(q=>C[q]&&C[q].mode!=='walk'))return;
   const q=t.step===4?tutOther(t):t.p,c=C[q],row=document.querySelector(`#content .trow[data-id="${t.onboard}"] .tcard`);if(!c||!row)return;
   const dr=dev.getBoundingClientRect(),a=c.el.getBoundingClientRect(),b=row.getBoundingClientRect();
   const x0=(a.left-dr.left)/scale,y0=(a.top-dr.top)/scale,x1=(b.left-dr.left)/scale+b.width/scale*.45-46,y1=(b.top-dr.top)/scale+b.height/scale/2-60;
@@ -971,7 +982,7 @@ function findDrop(e,p,d){const el=C[p].el;el.style.visibility='hidden';const und
 /* radial */
 function openRadial(p){closeAll();const [cx,cy,R0,rh]=G.rc;
   const items=[['r-task','Assign task','tasks','var(--coral)'],['r-shop','Add to shopping','shopping','var(--lilac)'],['r-ev','Calendar entry','calendar','var(--yellow)'],['r-set','Settings','settings','var(--lime)']];
-  if(!(isMe()&&p===me)&&me!==p)items.splice(2,0,['r-poke','Poke','bell','var(--sky)']);
+  if(!(isMe()&&p===me)&&me!==p&&!(PH&&p===owner))items.splice(2,0,['r-poke','Poke','bell','var(--sky)']);
   const R=R0,n=items.length;$('#radial').innerHTML=`<div class="rhead" style="left:${cx-rh}px;top:${cy-rh}px;background:${PB(p)}"><svg viewBox="8 2 64 64" style="${LK(p).style};width:100%;height:100%">${LK(p).head}</svg></div><div class="rname" style="left:${cx}px;top:${cy+rh+10}px">${esc(p)}${S.people[p].away?' · away':''}</div>`+
    items.map(([a,l,i,bg],k)=>{const ang=(-150+k*(300/(n-1)))*Math.PI/180;const ang2=(135+(k+.5)*270/n)*Math.PI/180;/* 270° arc over the top, the name sits in the free bottom wedge */return `<button class="rbtn" data-act="${a}" data-p="${esc(p)}" style="left:${cx}px;top:${cy}px;background:${bg}" data-dx="${Math.cos(ang2)*R}" data-dy="${Math.sin(ang2)*R}">${ic(i)}${l}</button>`}).join('');
   $('#scrim').classList.add('on');requestAnimationFrame(()=>{$('#radial').classList.add('on');document.querySelectorAll('.rbtn').forEach((b,k)=>{b.style.transitionDelay=k*40+'ms';b.style.transform=`translate(${b.dataset.dx}px,${b.dataset.dy}px) scale(1)`})});
