@@ -118,3 +118,6 @@
 .phone .cz-opts{padding-right:16px;margin-right:-16px}.phone .cz-sw{padding-right:16px;margin-right:-16px}
 .phone .cz-tools .pill{padding:6px 10px}
 .phone .bigname input{font-size:24px;padding:16px 18px}
+/* nav tabs share the width equally, so every highlight is as wide as Calendar's */
+.phone #nav{gap:4px}
+.phone #nav button:not(.plus){flex:1 1 0;min-width:0;padding:7px 4px}
