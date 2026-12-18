@@ -1057,7 +1057,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const s=sc();
    }
    const tg=c.tag,show=S.people[p].away&&visible(p);tg.style.display=show?'block':'none';
    if(show){tg.textContent=`Away${S.people[p].until?' till '+S.people[p].until:''}`;const Lf=parseFloat(c.el.style.left)||0,Tp=parseFloat(c.el.style.top)||0,ss=c.mode==='drag'?1:s;
-     tg.style.left=Math.max(Lf+46,tg.offsetWidth/2+6)+'px';/* centred on the Mee, kept on screen; neighbours' tags alternate height */tg.style.top=(c.mode==='drag'?Tp-40:Tp+200*(1-ss)-30*ss-(aways.indexOf(p)%2)*26*Math.max(ss,.6))+'px';tg.style.transform=`translateX(-50%) rotate(-4deg) scale(${ss<1?.8:1})`}
+     tg.style.left=Math.max(Lf+46,tg.offsetWidth/2+6)+'px';/* centred on the Mee, kept on screen; neighbours' tags alternate height */tg.style.top=(c.mode==='drag'?Tp-40:PH?Tp+200*(1-ss)+138*ss-tg.offsetHeight*.6+(aways.indexOf(p)%2)*20:Tp+200*(1-ss)-30*ss-(aways.indexOf(p)%2)*26*Math.max(ss,.6))+'px';/* phone: tag sits at knee height */tg.style.transform=`translateX(-50%) rotate(-4deg) scale(${ss<1?.8:1})`}
   });requestAnimationFrame(loop)}
 /* drag, tap, wiggle-to-poke */
 let hot=null;
